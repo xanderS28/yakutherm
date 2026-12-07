@@ -1,0 +1,252 @@
+/* Usa el renderizador SVG del simulador con un tamaño de impresión fijo. */
+body.capture-diagrams #app #mid {
+  display: flex;
+}
+
+body.capture-diagrams #plot {
+  position: fixed;
+  left: -2000px;
+  top: 0;
+  width: 880px;
+  height: 490px;
+}
+
+@page {
+  size: A4;
+  margin: 13mm;
+}
+
+@media print {
+  body.printing-report {
+    display: block;
+    height: auto;
+    overflow: visible;
+    background: #fff;
+  }
+
+  body.printing-report > :not(#technical-report) {
+    display: none !important;
+  }
+
+  body.printing-report #technical-report {
+    --plotbg: #fff;
+    --grid: #e2e8f0;
+    --tick: #475569;
+    --axis: #1e293b;
+    --at: #0f172a;
+    --halo: #fff;
+    --c-sat: #0f172a;
+    --c-x: #64748b;
+    --c-p: #2563eb;
+    --plot-isobar: #627e9c;
+    --process-inlet: #365067;
+    --process-ideal: #087d74;
+    --process-real: #8b3db7;
+    --process-liquid: #425f8b;
+    --process-vapor: #985023;
+    --c-T: #ea580c;
+    --c-v: #059669;
+    --c-s: #7c3aed;
+    --ink: #0f172a;
+    --mut: #475569;
+    --line: #dbe3ec;
+    display: block;
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.35;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .report-heading {
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+    padding-bottom: 4mm;
+    border-bottom: 2px solid #0b2545;
+  }
+
+  .report-brand {
+    flex: none;
+    padding: 1mm 2mm;
+    border-radius: 2mm;
+    background: #0b2545;
+  }
+
+  .report-brand img {
+    display: block;
+    width: 47mm;
+    height: auto;
+  }
+
+  .report-heading h1 {
+    margin: 0;
+    font-size: 19pt;
+    color: #0b2545;
+  }
+
+  .report-heading p {
+    margin: 1mm 0;
+    color: var(--mut);
+  }
+
+  .report-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+    margin: 3mm 0 5mm;
+    color: var(--mut);
+    overflow-wrap: anywhere;
+  }
+
+  #technical-report section {
+    margin-bottom: 4mm;
+    break-inside: avoid;
+  }
+
+  #technical-report h2,
+  #technical-report figcaption {
+    margin: 0 0 2mm;
+    color: #0b2545;
+    font-weight: 750;
+    font-size: 12pt;
+  }
+
+  #technical-report dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  #technical-report dt,
+  #technical-report dd {
+    margin: 0;
+    padding: 1.4mm 2mm;
+  }
+
+  #technical-report dt {
+    color: var(--mut);
+  }
+
+  #technical-report dd {
+    font-weight: 650;
+  }
+
+  .report-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    border-radius: 2mm;
+  }
+
+  #technical-report[data-module="rankine"] {
+    font-size: 9pt;
+  }
+
+  #technical-report[data-module="rankine"] .report-kpis {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  #technical-report[data-module="rankine"] .report-kpis .kpi {
+    justify-content: start;
+    padding: 1mm 1.6mm;
+  }
+
+  #technical-report[data-module="rankine"] .kpi span {
+    margin-bottom: 0;
+    font-size: 8pt;
+  }
+
+  #technical-report[data-module="rankine"] .report-kpis .kpi b {
+    font-size: 11pt;
+  }
+
+  #technical-report[data-module="rankine"] :is(td, th) {
+    padding: 4px 3px;
+    font-size: 8pt;
+  }
+
+  #technical-report .kpi {
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    padding: 2mm 3mm;
+  }
+
+  #technical-report .kpi + .kpi {
+    border-left: 1px solid var(--line);
+  }
+
+  #technical-report .kpi::after {
+    content: none;
+  }
+
+  #technical-report .kpi b {
+    color: var(--ink);
+    font-size: 14pt;
+  }
+
+  #technical-report table {
+    margin-bottom: 2mm;
+    font-size: 9pt;
+  }
+
+  #technical-report .state-matrix {
+    overflow: visible;
+  }
+
+  #technical-report th {
+    background: #f1f5f9;
+  }
+
+  #technical-report .chip {
+    box-shadow: none;
+  }
+
+  #technical-report .pill {
+    margin: 1mm 0;
+    padding: 1mm 2mm;
+    background: #f1f5f9;
+    color: var(--ink);
+  }
+
+  #technical-report figure {
+    margin: 0 0 4mm;
+    break-inside: avoid;
+  }
+
+  #technical-report figure:nth-child(odd) {
+    break-before: page;
+  }
+
+  #technical-report figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+  }
+
+  .report-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 4mm;
+    padding-top: 2mm;
+    font-size: 8pt;
+  }
+
+  .report-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 4mm;
+    margin-right: 1mm;
+    border-top: 1.5px solid var(--swatch);
+    vertical-align: middle;
+  }
+
+  .report-legend .is-dashed::before {
+    border-top-style: dashed;
+  }
+}

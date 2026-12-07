@@ -1,0 +1,298 @@
+.learning-context {
+  margin: 7px 0 0;
+  color: var(--ink-dim);
+  font-size: 11.5px;
+}
+
+details.learning-context {
+  margin-block: 9px;
+}
+
+.learning-context summary {
+  width: fit-content;
+  color: color-mix(in srgb, var(--blue) 72%, var(--ink));
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.learning-context p {
+  margin: 5px 0 0;
+}
+
+#yt-menu:has(#yt-resources-panel:not([hidden])) .yt-lead {
+  display: none;
+}
+
+
+.water-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  margin-bottom: .9rem;
+}
+
+#yt-menu .water-heading h2 {
+  margin: 0 0 .25rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  letter-spacing: -.035em;
+}
+
+.water-intro {
+  max-width: 61ch;
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: .88rem;
+}
+
+.water-standard {
+  padding: .3rem .52rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--blue-subtle);
+  color: var(--yt-accent);
+  font: 650 .73rem 'JetBrains Mono', monospace;
+}
+
+.water-reference {
+  display: grid;
+  grid-template-columns: minmax(15rem, .38fr) minmax(0, 1fr);
+  align-items: start;
+  gap: .85rem;
+}
+
+.water-reference:has(.water-reading[hidden]) {
+  grid-template-columns: minmax(0, 29rem);
+}
+
+.water-reading[hidden] {
+  display: none;
+}
+
+.water-query,
+.water-reading {
+  min-width: 0;
+  padding: clamp(.85rem, 1.8vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--card);
+}
+
+.water-query {
+  background: var(--card-muted);
+}
+
+.water-reference h3 {
+  margin: 0 0 .8rem;
+  color: var(--ink);
+  font-size: .94rem;
+  line-height: 1.25;
+}
+
+#water-form {
+  display: grid;
+  gap: .65rem;
+}
+
+#water-form label {
+  display: block;
+  margin-bottom: .28rem;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+#water-form :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: .45rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--input);
+  color: var(--ink);
+  font: inherit;
+}
+
+#water-form button {
+  min-height: 44px;
+  margin-top: .15rem;
+  border-radius: .55rem;
+}
+
+.water-limit {
+  margin: .6rem 0 0;
+  color: var(--ink-dim);
+  font-size: .75rem;
+}
+
+#water-result {
+  margin: 0 0 .9rem;
+  padding: .65rem .75rem;
+  border-inline-start: 3px solid var(--yt-accent);
+  border-radius: .35rem;
+  background: var(--blue-subtle);
+  font-weight: 700;
+  font-size: .87rem;
+}
+
+#water-result[data-error] {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 10%, var(--card));
+  color: var(--red);
+}
+
+#water-table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: .8rem;
+}
+
+#water-table caption {
+  margin-bottom: .4rem;
+  color: var(--ink-dim);
+  font-size: .75rem;
+  text-align: left;
+}
+
+#water-table thead th {
+  background: var(--card-muted);
+}
+
+#water-table thead th:first-child { width: 46%; }
+#water-table thead th:nth-child(2) { color: var(--yt-accent); }
+#water-table thead th:nth-child(3) { color: var(--process-ideal); }
+
+#water-table th,
+#water-table td {
+  padding: .58rem .42rem;
+  overflow-wrap: anywhere;
+}
+
+#water-table th[scope="row"] { font-weight: 620; }
+#water-table td { font-variant-numeric: tabular-nums; }
+#water-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--card-muted) 55%, var(--card)); }
+
+#water-explanation {
+  margin: .85rem 0 0;
+  color: var(--ink-dim);
+  font-size: .8rem;
+}
+
+#water-form select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .water-reference { grid-template-columns: minmax(0, 1fr); }
+
+  #water-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  #water-form button,
+  #water-form:has(#water-pressure-field:not([hidden])) > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  #water-form { grid-template-columns: minmax(0, 1fr); }
+  #water-form :is(input, select) { font-size: 16px; }
+  #water-table { font-size: .73rem; }
+  #water-table th, #water-table td { padding-inline: .24rem; }
+}
+
+#app .workspace-select:focus-visible,
+#app .learning-context summary:focus-visible,
+.learning-actions button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+#app #pRight > .card h3 {
+  margin-bottom: 10px;
+}
+
+#app .learning-highlight {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+#learning-tour {
+  position: fixed;
+  z-index: 62;
+  inset: auto 12px max(16px, env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  width: min(360px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 75px);
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+#learning-tour h2 {
+  margin: 4px 0;
+  font-size: 17px;
+}
+
+#learning-step,
+#learning-description {
+  margin: 0;
+  color: var(--ink-dim);
+}
+
+.learning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.learning-actions button {
+  padding: 5px 9px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--card-muted);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#learning-next {
+  background: #2156c4;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  #learning-tour {
+    bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+
+  body > header .brand-logo {
+    width: clamp(76px, 24vw, 124px);
+  }
+}
+
+@media (max-width: 480px) {
+  body > header .brand {
+    display: grid;
+    gap: 0;
+  }
+
+  #yt-simulator-workspace {
+    border: 0;
+    padding-left: 4px;
+    font-size: 10px;
+  }
+}

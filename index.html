@@ -1,0 +1,3415 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b2545">
+  <title>YAKUTHERM · Propiedades Termodinámicas del Agua</title>
+  <link rel="icon" type="image/png" href="lo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-muted: #f1f5f9;
+      --ink: #0f172a;
+      --ink-dim: #334155;
+      --mut: #64748b;
+      --line: #e2e8f0;
+      --line-subtle: #f1f5f9;
+      --navy: #0b2545;
+      --blue: #2563eb;
+      --blue-subtle: #eff6ff;
+      --blue-glow: rgba(37, 99, 235, 0.16);
+      --orange: #ea580c;
+      --green: #16a34a;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --track: #e2e8f0;
+      --chip: #f1f5f9;
+      --input: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+
+      /* Variables indispensables para el renderizado SVG/Canvas (NO TOCAR) */
+      --plotbg: #ffffff;
+      --grid: #e2e8f0;
+      --tick: #475569;
+      --axis: #1e293b;
+      --at: #0f172a;
+      --halo: #ffffff;
+      --c-sat: #0f172a;
+      --c-x: #64748b;
+      --c-p: #2563eb;
+      --c-T: #ea580c;
+      --c-v: #059669;
+      --c-s: #7c3aed;
+      --g1: #eff6ff;
+      --g2: #f8fafc;
+      color-scheme: light;
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #090d16;
+        --card: #111827;
+        --card-muted: #172033;
+        --ink: #f8fafc;
+        --ink-dim: #cbd5e1;
+        --mut: #94a3b8;
+        --line: #1e293b;
+        --line-subtle: #172234;
+        --navy: #0f172a;
+        --blue: #3b82f6;
+        --blue-subtle: #172554;
+        --blue-glow: rgba(59, 130, 246, 0.2);
+        --orange: #f97316;
+        --green: #22c55e;
+        --red: #ef4444;
+        --purple: #8b5cf6;
+        --track: #1e293b;
+        --chip: #1e293b;
+        --input: #0b1120;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 10px 28px -4px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.6);
+
+        --plotbg: #0b1120;
+        --grid: #1e293b;
+        --tick: #94a3b8;
+        --axis: #cbd5e1;
+        --at: #f1f5f9;
+        --halo: #0b1120;
+        --c-sat: #f8fafc;
+        --c-x: #94a3b8;
+        --c-p: #60a5fa;
+        --c-T: #fb923c;
+        --c-v: #34d399;
+        --c-s: #a78bfa;
+        --g1: #111d33;
+        --g2: #0b1120;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #090d16;
+      --card: #111827;
+      --card-muted: #172033;
+      --ink: #f8fafc;
+      --ink-dim: #cbd5e1;
+      --mut: #94a3b8;
+      --line: #1e293b;
+      --line-subtle: #172234;
+      --navy: #0f172a;
+      --blue: #3b82f6;
+      --blue-subtle: #172554;
+      --blue-glow: rgba(59, 130, 246, 0.2);
+      --orange: #f97316;
+      --green: #22c55e;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+      --track: #1e293b;
+      --chip: #1e293b;
+      --input: #0b1120;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 10px 28px -4px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.6);
+
+      --plotbg: #0b1120;
+      --grid: #1e293b;
+      --tick: #94a3b8;
+      --axis: #cbd5e1;
+      --at: #f1f5f9;
+      --halo: #0b1120;
+      --c-sat: #f8fafc;
+      --c-x: #94a3b8;
+      --c-p: #60a5fa;
+      --c-T: #fb923c;
+      --c-v: #34d399;
+      --c-s: #a78bfa;
+      --g1: #111d33;
+      --g2: #0b1120;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    .ig input,
+    .kpi b,
+    .status-coords,
+    #qws,
+    #qwr,
+    #qeta,
+    .mono,
+    #tbl td:not(:first-child) {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-feature-settings: 'tnum' 1;
+    }
+
+    /* Tipografía matemática y subíndices de alta claridad */
+    i.v {
+      font-family: 'KaTeX_Math', 'Cambria Math', 'STIX Two Text', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-right: 0.05em;
+    }
+
+    sub {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.78em;
+      font-weight: 700;
+      line-height: 0;
+      vertical-align: -0.22em;
+      color: inherit;
+      opacity: 0.95;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #091322 0%, #0d2140 50%, #15386b 100%);
+      color: #fff;
+      height: calc(76px + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      z-index: 20;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      flex: none;
+    }
+
+    .brand-logo img {
+      height: 86px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+      object-fit: contain;
+      transform: translateY(1px);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .hnav-pill {
+      background: transparent;
+      border: 0;
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .hnav-pill:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hnav-pill.on,
+    .hnav-pill.active {
+      background: #ffffff;
+      color: #0b2545;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .hnav-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.1);
+      color: inherit;
+    }
+
+    .hnav-pill.on .hnav-dot,
+    .hnav-pill.active .hnav-dot {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ib {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      flex: none;
+    }
+
+    .ib:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .ib:active {
+      transform: translateY(0);
+    }
+
+    /* APP LAYOUT */
+    #app {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr) 350px;
+      gap: 14px;
+      padding: 14px 16px;
+    }
+
+    aside {
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-height: 0;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    aside::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    aside::-webkit-scrollbar-thumb {
+      background: var(--track);
+      border-radius: 4px;
+    }
+
+    .section-highlight {
+      animation: pulseHighlight 1.2s ease;
+    }
+
+    @keyframes pulseHighlight {
+      0% {
+        box-shadow: 0 0 0 0 var(--blue-glow);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px var(--blue-glow);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 transparent;
+      }
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--blue) 30%, var(--line));
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3:before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 2.5px var(--blue-glow);
+    }
+
+    /* INPUTS & FIELDS */
+    .fld {
+      margin-top: 13px;
+    }
+
+    .fld:first-of-type {
+      margin-top: 6px;
+    }
+
+    .fld>label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      margin-bottom: 5px;
+    }
+
+    .ig {
+      display: flex;
+      align-items: stretch;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--input);
+      overflow: hidden;
+      transition: all 0.15s ease;
+    }
+
+    .ig:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-glow);
+    }
+
+    .ig input {
+      border: 0;
+      outline: 0;
+      flex: 1;
+      min-width: 0;
+      padding: 8px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .ig span {
+      padding: 0 12px;
+      color: var(--mut);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--chip);
+      border-left: 1.5px solid var(--line);
+      display: flex;
+      align-items: center;
+      user-select: none;
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      width: 100%;
+      margin: 8px 0 0;
+      height: 24px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--blue) var(--p, 50%), var(--track) var(--p, 50%));
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -6.5px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--blue);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    input[type=range]:hover::-webkit-slider-thumb {
+      transform: scale(1.15);
+      box-shadow: 0 2px 8px var(--blue-glow);
+    }
+
+    input[type=range]:active::-webkit-slider-thumb {
+      transform: scale(1.25);
+    }
+
+    input[type=range]::-moz-range-track {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--track);
+    }
+
+    input[type=range]::-moz-range-progress {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--blue);
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--blue);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* CONTROLES SEGMENTADOS */
+    .seg {
+      display: flex;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg button {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mut);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg button:hover:not(.on) {
+      color: var(--ink);
+    }
+
+    .seg button.on {
+      background: var(--card);
+      color: var(--blue);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      font-weight: 700;
+    }
+
+    /* BOTONES */
+    button.b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--blue);
+      color: #ffffff;
+      transition: all 0.16s ease;
+      box-shadow: 0 2px 6px var(--blue-glow);
+    }
+
+    button.b:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px var(--blue-glow);
+    }
+
+    button.b:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    button.b.alt {
+      background: var(--chip);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      box-shadow: none;
+    }
+
+    button.b.alt:hover {
+      background: var(--card-muted);
+      border-color: color-mix(in srgb, var(--ink) 25%, var(--line));
+    }
+
+    select.b {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 8px 12px;
+      min-width: 62px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--chip);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .ic {
+      width: 1.15em;
+      height: 1.15em;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: -0.2em;
+      flex: none;
+    }
+
+    .ic.f {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .transport-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .transport-bar .b {
+      flex: 1;
+    }
+
+    .transport-bar .b.alt {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    /* PRESETS */
+    .pre {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.16s ease;
+    }
+
+    .pre small {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      color: var(--mut);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .pre:hover {
+      border-color: var(--blue);
+      background: color-mix(in srgb, var(--blue) 5%, var(--card));
+      transform: translateX(3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pre:active {
+      transform: scale(0.99);
+    }
+
+    .pbadge {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    /* SECCIÓN CENTRAL / DIAGRAMA */
+    #mid {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vt {
+      flex: none;
+      display: flex;
+      padding: 3px;
+    }
+
+    .vt button {
+      padding: 7px 16px;
+      font-size: 13.5px;
+    }
+
+    #legend {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    #legend::-webkit-scrollbar {
+      display: none;
+    }
+
+    #plotcard {
+      flex: 1;
+      min-height: 0;
+      padding: 0;
+      position: relative;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--plotbg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+    }
+
+    #plot {
+      flex: 1;
+      min-height: 0;
+      cursor: crosshair;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #fabs {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    #fabs button {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--card) 85%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    #fabs button:hover {
+      background: var(--card);
+      color: var(--blue);
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    #fabs button:active {
+      transform: scale(0.94);
+    }
+
+    #fabs button .ic {
+      width: 18px;
+      height: 18px;
+    }
+
+    #busy {
+      position: absolute;
+      inset: 0;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      z-index: 20;
+    }
+
+    #busy:before {
+      content: "";
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3.5px solid var(--track);
+      border-top-color: var(--blue);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    #tip {
+      position: absolute;
+      display: none;
+      background: #0b1f3af5;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      pointer-events: none;
+      z-index: 15;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      line-height: 1.5;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    #toast {
+      position: absolute;
+      left: 14px;
+      right: 64px;
+      top: 14px;
+      background: #dc2626;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 12px;
+      z-index: 20;
+      display: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    #qbar {
+      display: none;
+    }
+
+    /* ESTILOS SVG DEL GRÁFICO (NO TOCAR) */
+    text.lb {
+      font: 700 10.5px 'JetBrains Mono', Inter, system-ui, sans-serif;
+      paint-order: stroke;
+      stroke: var(--halo);
+      stroke-width: 3.4px;
+      stroke-linejoin: round;
+    }
+
+    text.rl {
+      font: italic 600 12px Inter, system-ui, sans-serif;
+      fill: var(--mut);
+      opacity: 0.75;
+      paint-order: stroke;
+      stroke: var(--halo);
+      stroke-width: 3px;
+      pointer-events: none;
+    }
+
+    .pbg {
+      fill: var(--plotbg);
+    }
+
+    .gl {
+      stroke: var(--grid);
+    }
+
+    .tk {
+      fill: var(--tick);
+    }
+
+    .bd {
+      fill: none;
+      stroke: var(--axis);
+    }
+
+    .at {
+      fill: var(--at);
+    }
+
+    .xhg {
+      stroke: var(--axis);
+      stroke-opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .xhg line {
+      pointer-events: none;
+    }
+
+    /* SECCIÓN DERECHA / RESULTADOS */
+    .kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kpi {
+      border-radius: 12px;
+      padding: 12px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--c) 8%, var(--card)), var(--card));
+      border: 1px solid color-mix(in srgb, var(--c) 25%, var(--line));
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi:after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: -12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--c);
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .kpi span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--mut);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .kpi b {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--c);
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .kpi em {
+      font-style: normal;
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--mut);
+      margin-top: 3px;
+    }
+
+    #live {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-dim);
+      background: var(--chip);
+      border-radius: 10px;
+      padding: 12px 14px;
+      border-left: 3.5px solid var(--blue);
+      margin-top: 12px;
+    }
+
+    #live b {
+      color: var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    td,
+    th {
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+    }
+
+    td:first-child,
+    th:first-child {
+      text-align: left;
+      color: var(--mut);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    #tbl table {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    #tbl th {
+      background: var(--chip);
+      padding: 8px 6px;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    #tbl td {
+      padding: 6px 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      box-shadow: 0 2px 6px color-mix(in srgb, var(--c) 40%, transparent);
+    }
+
+    .pill {
+      font-size: 11.5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--chip);
+      border-left: 3.5px solid var(--c);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .warn-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+    }
+
+    .warn-head svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.2;
+    }
+
+    .u {
+      color: var(--mut);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--mut);
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    #err {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    #tabbar {
+      display: none;
+    }
+
+    .gobtn {
+      display: none !important;
+    }
+
+    /* MEDIA QUERIES RESPONSIVAS */
+    @media(max-width: 1300px) {
+      #app {
+        grid-template-columns: 280px minmax(0, 1fr) 320px;
+        gap: 12px;
+        padding: 12px;
+      }
+    }
+
+    @media(max-width: 1050px) {
+      #app {
+        grid-template-columns: 260px minmax(0, 1fr) 300px;
+        gap: 10px;
+        padding: 10px;
+      }
+    }
+
+    @media(max-width: 900px) {
+      header {
+        padding-left: 14px;
+        padding-right: 12px;
+        height: calc(60px + env(safe-area-inset-top, 0px));
+      }
+
+      .header-nav {
+        display: none;
+      }
+
+      .brand-logo {
+        height: 54px;
+      }
+
+      .brand-logo img {
+        height: 64px;
+        max-width: calc(100vw - 84px);
+      }
+
+      #app {
+        display: block;
+        position: relative;
+        padding: 0;
+        gap: 0;
+      }
+
+      #pLeft,
+      #pRight,
+      #mid {
+        position: absolute;
+        inset: 0;
+        padding: 12px 12px 18px;
+      }
+
+      #pLeft,
+      #pRight {
+        overflow-y: auto;
+      }
+
+      #mid {
+        padding: 8px 8px 8px;
+        gap: 8px;
+        overflow: hidden;
+      }
+
+      body[data-pane=plot] #pLeft,
+      body[data-pane=plot] #pRight,
+      body[data-pane=params] #mid,
+      body[data-pane=params] #pRight,
+      body[data-pane=results] #mid,
+      body[data-pane=results] #pLeft {
+        display: none;
+      }
+
+      #tabbar {
+        display: flex;
+        flex: none;
+        gap: 6px;
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+        z-index: 25;
+      }
+
+      #tabbar button {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        border: 0;
+        background: transparent;
+        color: var(--mut);
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 4px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      #tabbar button svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      #tabbar button.on {
+        color: var(--blue);
+        background: color-mix(in srgb, var(--blue) 12%, transparent);
+        font-weight: 700;
+      }
+
+      #fabs {
+        top: auto;
+        bottom: 44px;
+        right: 8px;
+      }
+
+      #fabs button {
+        width: 38px;
+        height: 38px;
+      }
+
+      #qbar {
+        display: grid;
+        grid-template-columns: auto 1fr auto auto;
+        gap: 10px;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 9px 12px;
+        box-shadow: var(--shadow);
+      }
+
+      #qbar .round {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        padding: 0;
+      }
+
+      .ql {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--mut);
+      }
+
+      .ql b {
+        color: var(--ink);
+      }
+
+      #qbar input[type=range] {
+        margin: 2px 0 0;
+      }
+
+      .qk {
+        text-align: center;
+        border-radius: 10px;
+        padding: 5px 8px;
+        background: var(--chip);
+        min-width: 58px;
+      }
+
+      .qk span {
+        display: block;
+        font-size: 10.5px;
+        color: var(--mut);
+        font-weight: 700;
+      }
+
+      .qk b {
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .qk.b1 b {
+        color: var(--process-ideal);
+      }
+
+      .qk.b2 b {
+        color: var(--process-real);
+      }
+
+      .gobtn {
+        display: flex !important;
+        position: sticky;
+        bottom: 2px;
+        width: 100%;
+        margin-top: 6px;
+        padding: 13px;
+        border-radius: 14px;
+        font-size: 13.5px;
+        box-shadow: 0 0 0 8px var(--bg), 0 8px 20px var(--blue-glow);
+      }
+
+      .ig input {
+        font-size: 15.5px;
+        padding: 10px 12px;
+      }
+
+      .kpi b {
+        font-size: 20px;
+      }
+
+      #toast {
+        right: 56px;
+      }
+    }
+
+    @media(max-width: 900px) and (max-height: 520px) {
+      header {
+        height: calc(48px + env(safe-area-inset-top, 0px));
+      }
+
+      .brand-logo {
+        height: 42px;
+      }
+
+      .brand-logo img {
+        height: 48px;
+      }
+
+      #tabbar {
+        padding: 3px 8px calc(3px + env(safe-area-inset-bottom, 0px));
+      }
+
+      #tabbar button {
+        flex-direction: row;
+        justify-content: center;
+        gap: 6px;
+        padding: 5px 2px;
+        font-size: 11px;
+      }
+
+      #tabbar button svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      #mid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 214px;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 8px;
+        overflow: hidden;
+      }
+
+      #plotcard {
+        grid-column: 1;
+        grid-row: 1/3;
+      }
+
+      #tools {
+        grid-column: 2;
+        grid-row: 1;
+        flex-wrap: wrap;
+        overflow-x: hidden;
+        overflow-y: auto;
+        align-content: flex-start;
+        gap: 5px;
+        min-height: 0;
+      }
+
+      #tools #legend {
+        flex-wrap: wrap !important;
+        gap: 5px;
+      }
+
+      .lg {
+        padding: 3px 8px;
+        font-size: 10.5px;
+      }
+
+      .vt button {
+        padding: 5px 12px;
+        font-size: 12.5px;
+      }
+
+      #qbar {
+        grid-column: 2;
+        grid-row: 2;
+        grid-template-columns: 44px 1fr;
+        align-content: start;
+        gap: 8px;
+        padding: 8px;
+      }
+
+      #qbar .round {
+        width: 40px;
+        height: 40px;
+      }
+
+      .qk {
+        grid-column: 1/-1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        padding: 5px 10px;
+      }
+
+      .qk span {
+        display: inline;
+      }
+
+      #fabs {
+        flex-direction: row;
+        top: auto;
+        bottom: 38px;
+        right: 6px;
+      }
+
+      #fabs button {
+        width: 32px;
+        height: 32px;
+      }
+
+      .card {
+        padding: 10px;
+      }
+
+    }
+  </style>
+  <link rel="stylesheet" href="inicio.css">
+  <link rel="stylesheet" href="simulador.css">
+  <link rel="stylesheet" href="informe.css">
+  <link rel="stylesheet" href="yaku-ai.css">
+  <link rel="stylesheet" href="aprendizaje.css">
+</head>
+
+<body data-pane="plot">
+  <main id="yt-entry" aria-label="Inicio de YAKUTHERM" hidden>
+    <div id="yt-splash" role="status" aria-label="Iniciando YAKUTHERM" hidden>
+      <img src="1.png" alt="" width="461" height="628">
+      <span aria-hidden="true">YAKUTHERM</span>
+    </div>
+
+    <div class="yt-shell">
+      <div class="yt-brand">
+        <img src="1.png" alt="" width="461" height="628">
+        <span>YAKUTHERM</span>
+      </div>
+
+      <div class="yt-content">
+        <section id="yt-welcome" class="yt-panel" aria-labelledby="yt-welcome-title" hidden>
+          <h1 id="yt-welcome-title" tabindex="-1">Introduce tu nombre de usuario</h1>
+          <form id="yt-name-form" class="yt-form">
+            <label for="yt-name">Tu nombre</label>
+            <input id="yt-name" name="nombre" type="text" autocomplete="given-name" maxlength="60" required>
+            <div class="yt-avatar-builder">
+              <div class="yt-avatar-preview">
+                <span class="yt-avatar" data-avatar aria-hidden="true"></span>
+                <output id="yt-preview" for="yt-name" aria-label="Vista previa de tu nombre"></output>
+              </div>
+              <fieldset class="yt-avatar-colors">
+                <legend>Elige el color de tu gotita</legend>
+                <label data-tone="oceano"><input type="radio" name="avatar" value="oceano" checked><span>Azul</span></label>
+                <label data-tone="menta"><input type="radio" name="avatar" value="menta"><span>Menta</span></label>
+                <label data-tone="violeta"><input type="radio" name="avatar" value="violeta"><span>Violeta</span></label>
+                <label data-tone="coral"><input type="radio" name="avatar" value="coral"><span>Coral</span></label>
+                <label data-tone="sol"><input type="radio" name="avatar" value="sol"><span>Amarillo</span></label>
+              </fieldset>
+            </div>
+            <div class="yt-actions">
+              <button id="yt-submit" class="yt-primary" type="submit">Comenzar</button>
+              <button id="yt-cancel" type="button" hidden>Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="yt-menu" class="yt-panel" aria-labelledby="yt-greeting" hidden>
+          <div class="yt-menu-rail">
+            <div class="yt-rail-top">
+              <div class="yt-rail-brand">
+                <span class="yt-rail-mark"><img src="1.png" alt="" width="461" height="628"></span>
+                <span class="yt-rail-wordmark">YAKUTHERM</span>
+              </div>
+              <button id="yt-rail-toggle" type="button" aria-controls="yt-menu-navigation" aria-expanded="true" aria-label="Plegar menú" title="Plegar menú">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14m7-10-3 3 3 3"/></svg>
+              </button>
+            </div>
+            <div id="yt-menu-navigation">
+              <div class="yt-directory-tabs" role="tablist" aria-label="Explorar YAKUTHERM">
+                <button id="yt-tab-equipment" role="tab" aria-selected="true" aria-controls="yt-equipment-panel" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M5 8l14-4v16L5 16zm5-1v10m5-12v14"/></svg>
+                  <span>Simuladores</span>
+                </button>
+                <button id="yt-tab-resources" role="tab" aria-selected="false" aria-controls="yt-resources-panel" tabindex="-1" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14m0-14C9 3 5 4 3 5v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-2-1-6-2-9 1Z"/></svg>
+                  <span>Propiedades <span class="yt-tab-detail">del agua</span></span>
+                </button>
+              </div>
+              <button id="yt-open-assistant" type="button">
+                <img src="yaku-ai.svg" alt="" width="24" height="24">
+                <span>Yaku AI</span>
+              </button>
+            </div>
+          </div>
+          <div class="yt-menu-workspace">
+            <div class="yt-menu-heading">
+              <div>
+                <h1 id="yt-greeting" tabindex="-1">Bienvenidos a Yakutherm</h1>
+                <p class="yt-lead">Elige un simulador para explorar sus casos de estudio.</p>
+              </div>
+              <button id="yt-profile" type="button" aria-label="Personalizar perfil" aria-describedby="yt-profile-name">
+                <span class="yt-avatar" data-avatar aria-hidden="true"></span>
+                <span id="yt-profile-name"></span>
+              </button>
+              <div class="yt-settings" role="group" aria-label="Ajustes de YAKUTHERM">
+                <button id="yt-edit" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>
+                  <span>Cambiar nombre</span>
+                </button>
+                <button id="yt-theme" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="yt-moon" d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>
+                    <g class="yt-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g>
+                  </svg>
+                  <span>Modo oscuro</span>
+                </button>
+                <button id="yt-about-open" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+                  <span>Acerca de YAKUTHERM</span>
+                </button>
+              </div>
+            </div>
+            <section class="yt-directory-panel" id="yt-equipment-panel" role="tabpanel" aria-labelledby="yt-tab-equipment" tabindex="0">
+              <div class="yt-equipment-group">
+                <h2>Equipos termodinámicos</h2>
+                <div class="yt-directory">
+                  <button class="yt-simulator-card" id="yt-start" type="button" aria-labelledby="yt-card-turbina-title" aria-describedby="yt-card-turbina-description">
+                    <span class="yt-card-art" aria-hidden="true">
+                      <svg viewBox="0 0 160 90" fill="none">
+                        <path class="yt-card-axis" d="M6 45h148M44 18v57m73-70v78"/>
+                        <path class="yt-card-metal" d="M20 39h14v12H20zm105 0h15v12h-15zM46 61h8l4 14H39zm60 8h9l5 6h-19z"/>
+                        <path class="yt-card-shell" d="M34 31 121 12q5-1 5 4v58q0 5-5 4L34 59z"/>
+                        <path class="yt-card-recess" d="m40 36 79-17v52L40 54z"/>
+                        <path class="yt-card-metal" d="M29 43h102v4H29zM49 43V35q7 1 10-2l-4 10zm18 0V31q8 2 12-2l-5 14zm19 0V27q9 2 14-3l-6 19zm20 0V23q8 2 12-3l-4 23zM49 47v8q7-1 10 2l-4-10zm18 0v12q8-2 12 2l-5-14zm19 0v16q9-2 14 3l-6-19zm20 0v20q8-2 12 3l-4-23z"/>
+                        <path class="yt-card-detail" d="M15 38h10v14H15zm120 0h10v14h-10zM35 75h88"/>
+                        <path class="yt-card-flow" d="M6 45h12m-4-3 4 3-4 3m130-3h10m-4-3 4 3-4 3"/>
+                      </svg>
+                    </span>
+                    <span class="yt-card-body">
+                      <strong id="yt-card-turbina-title">Turbina de vapor ideal y real</strong>
+                      <span id="yt-card-turbina-description" class="yt-card-description">Compara la expansión ideal y real del vapor.</span>
+                    </span>
+                  </button>
+                  <button class="yt-simulator-card" data-equipment="bomba" type="button" disabled aria-labelledby="yt-card-bomba-title" aria-describedby="yt-card-bomba-description">
+                    <span class="yt-card-art" aria-hidden="true">
+                      <svg viewBox="0 0 160 90" fill="none">
+                        <path class="yt-card-axis" d="M26 49h88M71 8v74"/>
+                        <path class="yt-card-metal" d="M54 71h32l7 11H47z"/>
+                        <path class="yt-card-shell" d="M72 16h59v16h-26a34 34 0 1 1-33-16z"/>
+                        <path class="yt-card-detail" d="M71 22h55m-29 12q-10-9-26-9M44 82h52M131 13h7v22h-7z"/>
+                        <circle class="yt-card-recess" cx="71" cy="49" r="24"/>
+                        <path class="yt-card-metal" d="M70 42q-1-10 7-16-3 8 0 15 8-5 17-1-9 1-13 8 9 5 7 14-4-7-13-7-2 9-10 13 4-8 1-13-9 4-16-2 8 0 13-8-9-4-7-13 5 8 14 10z"/>
+                        <circle class="yt-card-shell" cx="71" cy="49" r="6"/>
+                        <path class="yt-card-flow" d="M113 24h36m-5-4 5 4-5 4"/>
+                      </svg>
+                    </span>
+                    <span class="yt-card-body">
+                      <strong id="yt-card-bomba-title">Bomba</strong>
+                      <span id="yt-card-bomba-description" class="yt-card-description">Aumenta la presión del agua líquida.</span>
+                    </span>
+                  </button>
+                  <button class="yt-simulator-card" data-equipment="caldera" type="button" disabled aria-labelledby="yt-card-caldera-title" aria-describedby="yt-card-caldera-description">
+                    <span class="yt-card-art" aria-hidden="true">
+                      <svg viewBox="0 0 160 90" fill="none">
+                        <path class="yt-card-axis" d="M10 76h139"/>
+                        <path class="yt-card-metal" d="M43 65h10v13H39zm61 0h10l4 13h-14zM97 22V11h18V6h6v11h-18v5z"/>
+                        <rect class="yt-card-shell" x="30" y="22" width="100" height="46" rx="18"/>
+                        <rect class="yt-card-recess" x="42" y="28" width="76" height="34" rx="10"/>
+                        <path class="yt-card-water" d="M42 42q5-2 10 0t10 0t10 0t10 0t10 0t10 0t10 0l6 1v9a10 10 0 0 1-10 10H52a10 10 0 0 1-10-10z"/>
+                        <path class="yt-card-shell" d="M44 53h55a3 3 0 0 1 0 6H44zm-31-2h19v11H13z"/>
+                        <path class="yt-card-detail" d="M11 49v15m43-15h52m-44-12q-3-3 0-6m14 6q-3-3 0-6m14 6q-3-3 0-6m-72 23h7m-7 4h7M36 78h21m43 0h22"/>
+                        <path class="yt-card-flow" d="M106 11h9V6m-3 3 3-3 3 3"/>
+                      </svg>
+                    </span>
+                    <span class="yt-card-body">
+                      <strong id="yt-card-caldera-title">Caldera</strong>
+                      <span id="yt-card-caldera-description" class="yt-card-description">Calienta el agua y puede convertirla en vapor.</span>
+                    </span>
+                  </button>
+                  <button class="yt-simulator-card" data-equipment="condensador" type="button" disabled aria-labelledby="yt-card-condensador-title" aria-describedby="yt-card-condensador-description">
+                    <span class="yt-card-art" aria-hidden="true">
+                      <svg viewBox="0 0 160 90" fill="none">
+                        <path class="yt-card-axis" d="M7 46h146M80 7v76"/>
+                        <path class="yt-card-metal" d="M71 26V13h18v13zm3 41h12v13H74zM11 40h16v12H11zm122 0h16v12h-16z"/>
+                        <path class="yt-card-shell" d="M38 25h84q12 0 17 21-5 21-17 21H38q-12 0-17-21 5-21 17-21z"/>
+                        <rect class="yt-card-recess" x="39" y="31" width="82" height="29" rx="3"/>
+                        <path class="yt-card-detail" d="M38 25v42m84-42v42m-104-30v18m124-18v18M67 13h26M71 80h18M58 31v12m15 4v13m15-29v12m15 4v13"/>
+                        <path class="yt-card-flow" d="M27 46h106m-93-8h80m-80 16h80M80 5v18m-3-4 3 4 3-4m-3 50v16m-3-4 3 4 3-4M131 43l4 3-4 3"/>
+                      </svg>
+                    </span>
+                    <span class="yt-card-body">
+                      <strong id="yt-card-condensador-title">Condensador</strong>
+                      <span id="yt-card-condensador-description" class="yt-card-description">Retira calor para convertir el vapor en agua líquida.</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="yt-cycle-group">
+                <h2>Ciclos termodinámicos</h2>
+                <button class="yt-simulator-card yt-cycle-card" data-equipment="rankine" type="button" disabled aria-labelledby="yt-card-rankine-title" aria-describedby="yt-card-rankine-description">
+                  <span class="yt-card-art" aria-hidden="true">
+                    <svg viewBox="0 0 160 90" fill="none">
+                      <path class="yt-card-axis" d="M15 45h130M80 8v74"/>
+                      <path class="yt-card-metal" d="M39 59V32h4v27zm15-37h50v4H54zm65 9h4v29h-4zm-69 35h52v4H50z"/>
+                      <rect class="yt-card-shell" x="24" y="15" width="34" height="19" rx="8"/>
+                      <path class="yt-card-water" d="M28 26q3-2 6 0t6 0t6 0t8 0v3q-2 2-5 2H34q-5 0-6-3z"/>
+                      <path class="yt-card-detail" d="M30 30h22m-6-15V9h8m-19 14 2-4m4 4 2-4"/>
+                      <path class="yt-card-shell" d="m103 17 29-7v28l-29-7z"/>
+                      <path class="yt-card-detail" d="M108 24h28m-23-9v18m9-20v22"/>
+                      <rect class="yt-card-shell" x="98" y="59" width="44" height="19" rx="8"/>
+                      <path class="yt-card-detail" d="M107 60v17m26-17v17m-26-13h26m-26 5h26m-26 5h26"/>
+                      <circle class="yt-card-shell" cx="41" cy="68" r="11"/>
+                      <path class="yt-card-detail" d="M38 79h7l2 4H36z"/>
+                      <path class="yt-card-flow" d="M36 71q-2-7 5-7h4m-2-2 3 2-3 2M38 49l3-4 3 4m35-28 4 3-4 3m39 18 3 4 3-4m-44 20-4 3 4 3"/>
+                    </svg>
+                  </span>
+                  <span class="yt-card-body">
+                    <strong id="yt-card-rankine-title">Ciclo Rankine ideal y real</strong>
+                    <span id="yt-card-rankine-description" class="yt-card-description">Compara el ciclo simple, con recalentamiento o con regeneración mediante un calentador abierto o cerrado.</span>
+                    <span class="yt-card-action" aria-hidden="true">Iniciar simulación <span>→</span></span>
+                  </span>
+                </button>
+              </div>
+            </section>
+            <section class="yt-directory-panel" id="yt-resources-panel" role="tabpanel" aria-labelledby="yt-tab-resources" tabindex="0" hidden>
+              <div class="water-heading">
+                <div>
+                  <h2>Propiedades del agua</h2>
+                  <p class="water-intro">Compara el agua líquida y el vapor en saturación, o consulta vapor sobrecalentado por presión y temperatura.</p>
+                </div>
+                <span class="water-standard">IAPWS-IF97</span>
+              </div>
+              <div class="water-reference">
+                <div class="water-query">
+                  <h3>Condiciones de consulta</h3>
+                  <form id="water-form" novalidate>
+                    <div>
+                      <label for="water-mode">Consultar por</label>
+                      <select id="water-mode" class="workspace-select">
+                        <option value="pressure">Saturación por presión</option>
+                        <option value="temperature">Saturación por temperatura</option>
+                        <option value="superheated">Vapor sobrecalentado</option>
+                      </select>
+                    </div>
+                    <div id="water-pressure-field" hidden>
+                      <label for="water-pressure">Presión absoluta (MPa)</label>
+                      <input id="water-pressure" type="number" inputmode="decimal" min="0" max="100" step="any" value="0.1" aria-describedby="water-limit" required disabled>
+                    </div>
+                    <div>
+                      <label id="water-value-label" for="water-value">Presión absoluta (bar)</label>
+                      <input id="water-value" type="number" inputmode="decimal" min="0.00611212677444345" max="220.64" step="any" value="1" aria-describedby="water-limit" required>
+                    </div>
+                    <button type="submit" class="yt-primary">Consultar</button>
+                  </form>
+                  <p class="water-limit" id="water-limit">De aproximadamente 0,00611213 a 220,64 bar absolutos. El límite superior corresponde al punto crítico.</p>
+                </div>
+                <section id="water-reading" class="water-reading" aria-labelledby="water-reading-heading" hidden>
+                  <h3 id="water-reading-heading">Resultado</h3>
+                  <p id="water-result" role="status"></p>
+                  <table id="water-table" hidden>
+                    <caption>Propiedades específicas del estado consultado</caption>
+                    <thead><tr id="water-columns"><th scope="col">Propiedad</th><th scope="col">Agua líquida saturada</th><th scope="col">Vapor saturado</th></tr></thead>
+                    <tbody id="water-values"></tbody>
+                  </table>
+                  <p id="water-explanation" hidden></p>
+                </section>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="yaku-page" aria-labelledby="yaku-page-title" hidden>
+      <div class="yaku-page-rail">
+        <div class="yaku-page-identity">
+          <img src="yaku-ai.svg" width="42" height="42" alt="">
+          <h1 id="yaku-page-title" tabindex="-1">Yaku AI</h1>
+        </div>
+        <button id="yaku-page-menu" type="button">← Menú principal</button>
+        <details id="yaku-page-options" class="yt-options">
+          <summary aria-label="Ajustes de Yaku AI" title="Ajustes de Yaku AI">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5m4 0h7M4 12h10m4 0h2M4 17h2m4 0h10"/><circle cx="11" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+            <span>Ajustes</span>
+          </summary>
+          <button id="yaku-page-theme" type="button">Modo oscuro</button>
+        </details>
+      </div>
+      <div id="yaku-page-stage"></div>
+    </section>
+
+    <dialog id="yt-about" aria-labelledby="yt-about-title">
+      <h2 id="yt-about-title">Acerca de YAKUTHERM</h2>
+      <p>Yakutherm es un laboratorio virtual para aprender termodinámica del agua y del vapor. Puedes simular turbinas, bombas, calderas, condensadores y ciclos Rankine, y explorar cómo cambian sus estados en los diagramas.</p>
+      <p>Las propiedades se calculan con IAPWS-IF97. Yaku AI ayuda a interpretar los resultados y a configurar ejercicios con los datos del simulador.</p>
+      <form method="dialog">
+        <button class="yt-primary" type="submit">Cerrar</button>
+      </form>
+    </dialog>
+    <template id="yt-avatar-art">
+      <svg viewBox="0 0 56 56" aria-hidden="true">
+        <path class="yt-avatar-drop" d="M28 4C24 12 11 23 11 35a17 17 0 0 0 34 0C45 23 32 12 28 4Z"/>
+        <path class="yt-avatar-glint" d="M21 17c-4 5-6 9-6 14"/>
+        <circle class="yt-avatar-cheek" cx="19" cy="36" r="2.6"/>
+        <circle class="yt-avatar-cheek" cx="37" cy="36" r="2.6"/>
+        <path class="yt-avatar-face" d="M22 31v1m12-1v1m-10 5c2 3 6 3 8 0"/>
+      </svg>
+    </template>
+  </main>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">
+        <img src="loggg.png" alt="YAKUTHERM · Propiedades Termodinámicas del Agua | IAPWS-IF97">
+      </div>
+      <span id="yt-simulator-workspace" hidden></span>
+      <span id="equipment-name">Turbina de vapor ideal y real</span>
+    </div>
+    <div class="header-actions">
+      <button id="yt-back" class="ib" type="button" title="Volver al menú" aria-label="Volver al menú" hidden>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg>
+      </button>
+      <button id="yaku-open" class="ib" type="button" title="Yaku AI" aria-controls="yaku-panel" aria-expanded="false" aria-label="Yaku AI" hidden>
+        <img src="yaku-ai.svg" width="26" height="26" alt="">
+      </button>
+      <details id="sim-options" class="yt-options" open>
+        <summary aria-label="Opciones del simulador" title="Opciones del simulador">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </summary>
+        <div class="sim-options-items">
+          <button id="learning-open" class="ib" type="button" title="Guía de simulación" aria-label="Guía de simulación" aria-controls="learning-tour">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.2.9-1.5 1.3-1.5 2.5m0 3h.01"/></svg>
+          </button>
+          <button id="export-pdf" class="ib" type="button" title="Exportar PDF" disabled>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg>
+            <span class="pdf-label">Exportar PDF</span>
+          </button>
+          <button id="theme" class="ib" title="Alternar tema claro/oscuro" aria-label="Cambiar tema"></button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div id="app">
+    <!-- SECCIÓN 1: PARÁMETROS -->
+    <aside id="pLeft" aria-label="Parámetros de entrada">
+      <div class="card">
+        <h3><label for="study-case">Casos de estudio</label></h3>
+        <select id="study-case" class="workspace-select">
+          <option value="">Selecciona un caso</option>
+        </select>
+        <p class="learning-context">Carga un caso de estudio y cambia una variable a la vez para comparar sus efectos.</p>
+        <div id="presets" hidden></div>
+      </div>
+      <div class="card">
+        <h3>1. Estado de entrada</h3>
+        <details class="learning-context">
+          <summary>¿Temperatura o calidad?</summary>
+          <p>Usa presión y temperatura para definir el estado de entrada. Si conoces la fracción másica de vapor de una mezcla saturada, usa presión y calidad.</p>
+        </details>
+        <div class="seg"><button id="mT" class="on"><i class="v">P</i><sub>1</sub> y <i
+              class="v">T</i><sub>1</sub></button><button id="mx"><i class="v">P</i><sub>1</sub> y <i
+              class="v">x</i><sub>1</sub></button></div>
+        <div class="fld"><label><span><i class="v">P</i><sub>1</sub> · Presión inicial</span></label>
+          <div class="ig"><input id="p1" type="number" inputmode="decimal" value="100" min="0.02" max="1000"
+              step="any"><span>bar</span></div><input id="p1r" type="range" min="0" max="1000">
+        </div>
+        <div class="fld" id="lT"><label><span><i class="v">T</i><sub>1</sub> · Temperatura inicial</span></label>
+          <div class="ig"><input id="T1" type="number" inputmode="decimal" value="540" min="0.01" max="800"
+              step="any"><span>°C</span></div><input id="T1r" type="range" min="0.01" max="800" step="any">
+        </div>
+        <div class="fld" id="lx" style="display:none"><label><span><i class="v">x</i><sub>1</sub> · Calidad de
+              vapor</span></label>
+          <div class="ig"><input id="x1" type="number" inputmode="decimal" value="0.9" min="0" max="1"
+              step="any"><span>–</span></div><input id="x1r" type="range" min="0" max="1" step="0.01">
+        </div>
+        <div id="inletWarn" class="pill" style="display:none"></div>
+      </div>
+      <div class="card">
+        <h3>2. Salida y rendimiento</h3>
+        <div class="fld"><label><span><i class="v">P</i><sub>2</sub> · Presión de escape</span></label>
+          <div class="ig"><input id="p2" type="number" inputmode="decimal" value="1" min="0.01" max="1000"
+              step="any"><span>bar</span></div><input id="p2r" type="range" min="0" max="1000">
+        </div>
+        <div class="fld"><label><span>Eficiencia isentrópica <i class="v">η</i><sub>t</sub></span></label>
+          <div class="ig"><input id="eta" type="number" inputmode="decimal" value="85" min="1" max="100"
+              step="any"><span>%</span></div><input id="etar" type="range" min="1" max="100" step="0.5" value="85">
+        </div>
+        <div id="outletWarn" class="pill" style="display:none"></div>
+      </div>
+      <div class="card">
+        <button class="b alt" id="restore" type="button"><svg class="ic" viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7" />
+          <path d="M3 4v5h5" />
+        </svg> Restablecer valores</button>
+      </div>
+      <button class="b pn gobtn" data-pane="plot">Ver diagrama interactivo <svg class="ic" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg></button>
+    </aside>
+
+    <section id="mid" aria-label="Diagrama termodinámico">
+      <div id="tools">
+        <div class="seg vt" id="viewseg" role="tablist" aria-label="Tipo de diagrama"><button id="vHS" class="on"
+            role="tab" title="Diagrama de Mollier: entalpía vs entropía"><i class="v">h</i>–<i
+              class="v">s</i></button><button id="vTS" role="tab" title="Diagrama T–s: Temperatura vs entropía"><i
+              class="v">T</i>–<i class="v">s</i></button><button id="vTV" role="tab"
+            title="Temperatura vs volumen específico"><i class="v">T</i>–<i class="v">v</i></button></div>
+        <button id="schematic-toggle" type="button" class="b alt" aria-pressed="false" aria-controls="schematic-panel">Ver esquema</button>
+        <button id="rankine-fill-toggle" type="button" class="b alt" aria-pressed="true" aria-controls="plot" hidden>Colorear ciclos</button>
+        <div id="legend" class="row" role="group" aria-label="Curvas de referencia"></div>
+        <div id="trajectory-legend" role="group" aria-label="Trayectorias del proceso"></div>
+        <p id="regenerative-branch-note" class="note" hidden></p>
+      </div>
+      <div class="card" id="plotcard">
+        <div id="busy">Calculando curvas con IAPWS-IF97…</div>
+        <div id="plot"></div>
+        <section id="schematic-panel" aria-label="Esquema del proceso" hidden></section>
+        <div id="tip"></div>
+        <div id="toast"></div>
+        <div id="fabs"><button id="zin" title="Acercar (+)" aria-label="Acercar"><svg class="ic" viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14" />
+            </svg></button><button id="zout" title="Alejar (-)" aria-label="Alejar"><svg class="ic" viewBox="0 0 24 24">
+              <path d="M5 12h14" />
+            </svg></button><button id="fit" title="Zoom a la expansión" aria-label="Zoom a la expansión"><svg class="ic"
+              viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+            </svg></button><button id="home" title="Vista completa" aria-label="Vista completa"><svg class="ic"
+              viewBox="0 0 24 24">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+            </svg></button></div>
+      </div>
+      <div id="diagram-controls">
+        <div id="expansion-controls" aria-labelledby="expansion-title">
+          <h3 id="expansion-title">Dinámica de expansión</h3>
+          <div class="transport-bar">
+            <button class="b" id="play"><svg class="ic f" viewBox="0 0 24 24">
+                <path d="M7 4.5v15l13-7.5z" />
+              </svg><span>Iniciar</span></button>
+            <button class="b alt" id="pause" aria-label="Pausa" title="Pausa"><svg class="ic f" viewBox="0 0 24 24">
+                <rect x="6" y="4.5" width="4.5" height="15" rx="1.2" />
+                <rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2" />
+              </svg></button>
+            <button class="b alt" id="reset" aria-label="Reiniciar" title="Reiniciar"><svg class="ic" viewBox="0 0 24 24">
+                <path d="M3 12a9 9 0 1 0 3-6.7" />
+                <path d="M3 4v5h5" />
+              </svg></button>
+            <select id="spd" class="b alt" title="Velocidad">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <input id="prog" type="range" min="0" max="1000" value="0" aria-label="Avance de la expansión">
+          <div class="note" id="progtxt">Recorrido interactivo de la expansión.</div>
+        </div>
+        <details id="diagram-probe">
+          <summary>Sonda del diagrama</summary>
+          <div id="probe-reading" aria-live="polite">
+            <p class="note">Toca un punto o una curva para consultar sus propiedades.</p>
+          </div>
+        </details>
+      </div>
+      <div id="qbar"><button id="qplay" class="b round" aria-label="Reproducir o pausar"><svg class="ic f"
+            viewBox="0 0 24 24">
+            <path d="M7 4.5v15l13-7.5z" />
+          </svg></button>
+        <div>
+          <div class="ql"><span>Eficiencia <i class="v">η</i><sub>t</sub></span><b><span id="qeta">85</span> %</b></div>
+          <input id="etaQ" type="range" min="1" max="100" step="0.5" value="85">
+        </div>
+        <div class="qk b1"><span><i class="v">w</i><sub>t,s</sub></span><b id="qws">–</b></div>
+        <div class="qk b2"><span><i class="v">w</i><sub>t,r</sub></span><b id="qwr">–</b></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: RESULTADOS -->
+    <aside id="pRight" aria-label="Resultados">
+      <div id="err"></div>
+      <div class="results-tabs" role="tablist" aria-label="Resultados">
+        <button id="tab-summary" type="button" role="tab" aria-controls="result-summary" aria-selected="true">Resumen</button>
+        <button id="tab-states" type="button" role="tab" aria-controls="result-states" aria-selected="false" tabindex="-1" title="Estados termodinámicos">Estados</button>
+      </div>
+      <div class="card" id="result-summary" role="tabpanel" aria-labelledby="tab-summary" tabindex="0">
+        <h3>Rendimiento energético</h3>
+        <div class="kpis" id="kpi"></div>
+      </div>
+      <div class="card" id="result-states" role="tabpanel" aria-labelledby="tab-states" tabindex="0" hidden>
+        <h3>Estados termodinámicos</h3>
+        <div id="tbl"></div>
+      </div>
+      <div id="live" hidden></div>
+      <button class="b pn gobtn" data-pane="plot">Volver al diagrama <svg class="ic" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg></button>
+    </aside>
+  </div>
+
+  <!-- NAVEGACIÓN MÓVIL ORDENADA -->
+  <nav id="tabbar" aria-label="Secciones de la aplicación">
+    <button class="pn" data-pane="params"><svg viewBox="0 0 24 24">
+        <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+        <circle cx="16" cy="7" r="2" />
+        <circle cx="8" cy="17" r="2" />
+      </svg>Parámetros</button>
+    <button class="pn on" data-pane="plot"><svg viewBox="0 0 24 24">
+        <path d="M3 20c5-2 7-9 10-13 2 4 4 8 8 9" />
+        <path d="M3 20h18" />
+      </svg>Diagrama</button>
+    <button class="pn" data-pane="results"><svg viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="3" />
+        <path d="M4 10h16M10 4v16" />
+      </svg>Resultados</button>
+  </nav>
+  <dialog id="yaku-panel" aria-labelledby="yaku-title">
+    <div class="yaku-heading">
+      <div class="yaku-brand">
+        <img src="yaku-ai.svg" alt="" width="36" height="36">
+        <div>
+          <h2 id="yaku-title">Yaku AI</h2>
+          <span id="yaku-quota" aria-live="polite" title="Una instrucción puede usar varias llamadas.">Consultas API: —</span>
+        </div>
+      </div>
+      <div class="yaku-window-actions">
+        <button id="yaku-minimize" type="button" title="Minimizar" aria-label="Minimizar Yaku AI">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15h14"/></svg>
+        </button>
+        <button id="yaku-expand" type="button" title="Ampliar" aria-label="Ampliar Yaku AI" aria-pressed="false">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-6 6M10 19H5v-5m0 5 6-6"/></svg>
+        </button>
+        <button id="yaku-close" type="button" title="Cerrar" aria-label="Cerrar Yaku AI">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="yaku-messages" role="log" aria-label="Historial de la conversación">
+      <div id="yaku-welcome">
+        <img class="yaku-welcome-mark" src="yaku-ai.svg" width="54" height="54" alt="">
+        <p><strong id="yaku-welcome-title">Explora tu simulación</strong></p>
+        <p>Pídeme que cambie un parámetro, seleccione un caso o explique los resultados de tu simulación.</p>
+        <div class="yaku-suggestions" aria-label="Preguntas sugeridas">
+          <button type="button">¿Qué ocurre en este proceso?</button>
+          <button type="button">Explica los estados de entrada y salida.</button>
+          <button type="button">Abre el diagrama de Mollier e inicia la animación.</button>
+        </div>
+        <div class="yaku-page-suggestions" aria-label="Consultas sugeridas">
+          <button type="button">Simular una turbina de vapor</button>
+          <button type="button">Simular una bomba</button>
+          <button type="button">Explicar la campana de saturación</button>
+          <button type="button">Consultar propiedades termodinámicas</button>
+          <button type="button">Comparar procesos ideales y reales</button>
+        </div>
+      </div>
+    </div>
+    <p id="yaku-status" role="status"></p>
+    <div class="yaku-conversation-actions">
+      <button id="yaku-undo" type="button" disabled>Deshacer cambios</button>
+      <button id="yaku-clear" type="button" disabled>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+        Eliminar chat
+      </button>
+      <button id="yaku-page-simulation" type="button">Abrir simulador →</button>
+    </div>
+    <form id="yaku-form">
+      <label for="yaku-input">Mensaje para Yaku AI</label>
+      <textarea id="yaku-input" rows="1" maxlength="4000" required autocomplete="off" aria-describedby="yaku-composer-hint" placeholder="Escribe tu pregunta…"></textarea>
+      <button id="yaku-send" type="submit" aria-label="Enviar mensaje" title="Enviar mensaje" disabled>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+      </button>
+      <small id="yaku-composer-hint">Enter para enviar · Mayús + Enter para nueva línea</small>
+    </form>
+  </dialog>
+  <dialog id="learning-tour" aria-labelledby="learning-title">
+    <p id="learning-step"></p>
+    <h2 id="learning-title"></h2>
+    <p id="learning-description"></p>
+    <div class="learning-actions">
+      <form method="dialog"><button type="submit">Cerrar guía</button></form>
+      <button id="learning-next" type="button">Siguiente</button>
+    </div>
+  </dialog>
+  <article id="technical-report" hidden></article>
+  <template id="report-template">
+    <div class="report-heading">
+      <div class="report-brand"><img src="loggg.png" alt="YAKUTHERM"></div>
+      <div>
+        <p>IAPWS-IF97</p>
+        <h1>Informe de simulación</h1>
+        <p>Turbina de vapor ideal y real</p>
+      </div>
+    </div>
+    <p class="report-meta"><strong data-report="user"></strong><time data-report="date"></time></p>
+    <section>
+      <h2>Parámetros de simulación</h2>
+      <dl data-report="parameters"></dl>
+    </section>
+    <section>
+      <h2>Rendimiento energético</h2>
+      <div class="report-kpis" data-report="energy"></div>
+    </section>
+    <section>
+      <h2>Estados termodinámicos</h2>
+      <div data-report="states"></div>
+    </section>
+    <div data-report="diagrams"></div>
+  </template>
+  <script src="if97.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    // ===== UTILIDADES DE FORMATO Y ESTADO =====
+    const IC = {
+      play: '<svg class="ic f" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
+      pause: '<svg class="ic f" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>',
+      arr: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+      moon: '<svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>',
+      x: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+      sun: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>'
+    };
+    const sb = (a, b) => `<i class="v">${a}</i><sub>${b}</sub>`, f = (v, d = 2) => v == null ? '—' : v.toFixed(d);
+    const SCOL = { s1: 'var(--process-inlet)', s2s: 'var(--process-ideal)', s2r: 'var(--process-real)' },
+
+      PS = { s1: '1', s2s: '2s', s2r: '2r' },
+      PT_NAME = { s1: 'Entrada', s2s: 'Salida ideal', s2r: 'Salida real' };
+    const svgPN = id => id === 's1' ? '1' : `2<tspan dy="3" font-size="9">${id === 's2s' ? 's' : 'r'}</tspan>`;
+
+    const FAM_HS = [
+      ['sat', 'Campana', 'var(--c-sat)'],
+      ['x', 'Título x', 'var(--c-x)'],
+      ['p', 'Isóbaras', 'var(--plot-isobar)'],
+      ['T', 'Isotermas', 'var(--c-T)'],
+      ['v', 'Vol. específico', 'var(--c-v)']
+    ];
+    const FAM_TV = [...FAM_HS, ['s', 'Isentrópicas', 'var(--c-s)']];
+    const FAM_TS = [...FAM_HS, ['s', 'Isentrópicas', 'var(--c-s)']];
+    let FAM = FAM_HS;
+
+    const V0HS = { x0: 0, x1: 10.8, y0: 0, y1: 4200 },
+      V0TV = { x0: Math.log10(0.0008), x1: Math.log10(600), y0: 0, y1: 850 },
+      V0TS = { x0: -0.2, x1: 10.0, y0: 0, y1: 850 };
+    let V0 = V0HS, V = { ...V0 }, hid = { x: true, T: true, v: true, s: true }, G = {}, SER = [], SERHS = [], SERTV = [], SERTS = [],
+      DT = null, DTS = null, D, R, hv = -1, probe = null, anim = { t: 0, id: null },
+      mode = 'T', VIEW = 'hs', TVP = null, TSP = null, HSP = null, dragging = false;
+    let hiddenTrajectories = {};
+
+    function series() {
+      SER = [];
+      const S = D.sat;
+      SER.push(
+        { g: 'sat', name: 'Líquido saturado (x = 0)', s: S.sf, h: S.hf, w: 3.2 },
+        { g: 'sat', name: 'Vapor saturado (x = 1)', s: S.sg, h: S.hg, w: 3.2 }
+      );
+      D.x.forEach(c => SER.push({ g: 'x', name: 'Título x = ' + c.x, lab: 'x=' + c.x, s: c.s, h: c.h, w: 1.1, dash: '2 3', first: 1 }));
+      D.p.forEach(c => SER.push({ g: 'p', name: 'Isóbara P = ' + c.p + ' bar', lab: c.p + ' bar', s: c.s, h: c.h, w: 1.15 }));
+      D.T.forEach(c => SER.push({ g: 'T', name: 'Isoterma T = ' + c.T + ' °C', lab: c.T + ' °C', s: c.s, h: c.h, w: 1.1, dash: '5 3' }));
+      D.v.forEach(c => SER.push({ g: 'v', name: 'Volumen v = ' + c.v + ' m³/kg', lab: c.v + ' m³/kg', s: c.s, h: c.h, w: 1.05, dash: '6 2 1 2' }));
+    }
+
+    const col = g => FAM.find(a => a[0] == g)[2];
+
+    function seriesTV() {
+      SERTV = [];
+      const Q = DT;
+      SERTV.push(
+        { g: 'sat', name: 'Líquido saturado (x = 0)', s: Q.sat.vf, h: Q.sat.T, w: 3.2 },
+        { g: 'sat', name: 'Vapor saturado (x = 1)', s: Q.sat.vg, h: Q.sat.T, w: 3.2 }
+      );
+      Q.x.forEach(c => SERTV.push({ g: 'x', name: 'Título x = ' + c.x, lab: 'x=' + c.x, s: c.s, h: c.h, w: 1.1, dash: '2 3', first: 1 }));
+      Q.p.forEach(c => SERTV.push({ g: 'p', name: 'Isóbara P = ' + c.p + ' bar', lab: c.p + ' bar', s: c.s, h: c.h, w: 1.15 }));
+      Q.T.forEach(c => SERTV.push({ g: 'T', name: 'Isoterma T = ' + c.T + ' °C', lab: c.T + ' °C', s: c.s, h: c.h, w: 1.1, dash: '5 3' }));
+      Q.v.forEach(c => SERTV.push({ g: 'v', name: 'Volumen v = ' + c.v + ' m³/kg', lab: c.v + ' m³/kg', s: c.s, h: c.h, w: 1.05, dash: '6 2 1 2' }));
+      Q.s.forEach(c => SERTV.push({ g: 's', name: 'Isentrópica s = ' + c.sv + ' kJ/kg·K', lab: 's=' + c.sv, s: c.s, h: c.h, w: 1.1, dash: '9 3' }));
+    }
+
+    function seriesTS() {
+      SERTS = [];
+      const Q = DTS;
+      SERTS.push(
+        { g: 'sat', name: 'Líquido saturado (x = 0)', s: Q.sat.sf, h: Q.sat.T, w: 3.2 },
+        { g: 'sat', name: 'Vapor saturado (x = 1)', s: Q.sat.sg, h: Q.sat.T, w: 3.2 }
+      );
+      Q.x.forEach(c => SERTS.push({ g: 'x', name: 'Título x = ' + c.x, lab: 'x=' + c.x, s: c.s, h: c.h, w: 1.1, dash: '2 3', first: 1 }));
+      Q.p.forEach(c => SERTS.push({ g: 'p', name: 'Isóbara P = ' + c.p + ' bar', lab: c.p + ' bar', s: c.s, h: c.h, w: 1.15 }));
+      Q.T.forEach(c => SERTS.push({ g: 'T', name: 'Isoterma T = ' + c.T + ' °C', lab: c.T + ' °C', s: c.s, h: c.h, w: 1.1, dash: '5 3' }));
+      Q.v.forEach(c => SERTS.push({ g: 'v', name: 'Volumen v = ' + c.v + ' m³/kg', lab: c.v + ' m³/kg', s: c.s, h: c.h, w: 1.05, dash: '6 2 1 2' }));
+      Q.s.forEach(c => SERTS.push({ g: 's', name: 'Isentrópica s = ' + c.sv + ' kJ/kg·K', lab: 's=' + c.sv, s: c.s, h: c.h, w: 1.1, dash: '9 3' }));
+    }
+
+    const cdv = st => [Math.log10(st.v), st.T_C];
+    const cdts = st => [st.s, st.T_C];
+    const ptc = st => VIEW === 'tv' ? cdv(st) : (VIEW === 'ts' ? cdts(st) : [st.s, st.h]);
+
+    function pathAt(P, t) {
+      const n = P.length - 1, f = Math.min(Math.max(t, 0), 1) * n, i = Math.min(n - 1, Math.floor(f)), u = f - i;
+      return [P[i][0] + (P[i + 1][0] - P[i][0]) * u, P[i][1] + (P[i + 1][1] - P[i][1]) * u];
+    }
+
+    // Trayectorias físicas de la expansión
+    function hsPaths() {
+      const key = [R.s1.P, R.s1.h, R.s2s.P, R.eta].join('|');
+      if (HSP && HSP.key === key) return HSP;
+      const N = 24, p1 = R.s1.P / 10, p2 = R.s2s.P / 10;
+      const a = R.s1, b = R.s2s, c = R.s2r;
+      const ideal = [[a.s, a.h], [b.s, b.h]];
+      let real = [];
+      if (R.eta >= 1) {
+        real = ideal;
+      } else {
+        const pl = lin(Math.log(p1), Math.log(p2), N).map(Math.exp);
+        real.push([a.s, a.h]);
+        for (let i = 1; i < N; i++) {
+          const frac = i / N;
+          const p_inter = pl[i];
+          const st_ideal = solvePX(p_inter, 's', a.s);
+          const h_inter = a.h - R.eta * (a.h - st_ideal.h);
+          const st_real = solvePX(p_inter, 'h', h_inter);
+          real.push([st_real.s, st_real.h]);
+        }
+        real.push([c.s, c.h]);
+      }
+      return HSP = { key, ideal, real };
+    }
+
+    function tsPaths() {
+      const key = [R.s1.P, R.s1.h, R.s2s.P, R.eta].join('|');
+      if (TSP && TSP.key === key && (TSP.full || dragging)) return TSP;
+      const N = 22, p1 = R.s1.P / 10, p2 = R.s2s.P / 10, pl = lin(Math.log(p1), Math.log(p2), N).map(Math.exp);
+      const a = R.s1, b = R.s2s, c = R.s2r;
+      let ideal, real;
+      try {
+        ideal = pl.map((p, i) => cdts(i === 0 ? a : i === N ? b : solvePX(p, 's', a.s)));
+      } catch (e) { ideal = [cdts(a), cdts(b)]; }
+      if (dragging || R.eta >= 1) {
+        real = R.eta >= 1 ? ideal : [cdts(a), cdts(c)];
+      } else {
+        try {
+          real = [cdts(a)];
+          for (let i = 1; i < N; i++) {
+            const p_inter = pl[i];
+            const st_ideal = solvePX(p_inter, 's', a.s);
+            const h_inter = a.h - R.eta * (a.h - st_ideal.h);
+            const st_real = solvePX(p_inter, 'h', h_inter);
+            real.push(cdts(st_real));
+          }
+          real.push(cdts(c));
+        } catch (e) { real = [cdts(a), cdts(c)]; }
+      }
+      return TSP = { key, ideal, real, full: true };
+    }
+
+    function tvPaths() {
+      const key = [R.s1.P, R.s1.h, R.s2s.P, R.eta].join('|');
+      if (TVP && TVP.key === key && (TVP.full || dragging)) return TVP;
+      const N = 22, p1 = R.s1.P / 10, p2 = R.s2s.P / 10, pl = lin(Math.log(p1), Math.log(p2), N).map(Math.exp);
+      const a = R.s1, b = R.s2s, c = R.s2r;
+      let ideal, real;
+      try {
+        ideal = pl.map((p, i) => cdv(i === 0 ? a : i === N ? b : solvePX(p, 's', a.s)));
+      } catch (e) { ideal = [cdv(a), cdv(b)]; }
+      if (dragging || R.eta >= 1) {
+        real = R.eta >= 1 ? ideal : [cdv(a), cdv(c)];
+      } else {
+        try {
+          real = [cdv(a)];
+          for (let i = 1; i < N; i++) {
+            const p_inter = pl[i];
+            const st_ideal = solvePX(p_inter, 's', a.s);
+            const h_inter = a.h - R.eta * (a.h - st_ideal.h);
+            const st_real = solvePX(p_inter, 'h', h_inter);
+            real.push(cdv(st_real));
+          }
+          real.push(cdv(c));
+        } catch (e) { real = [cdv(a), cdv(c)]; }
+      }
+      return TVP = { key, ideal, real, full: true };
+    }
+
+    let curveWorker, workerUnavailable = location.protocol === 'file:' || typeof Worker === 'undefined';
+    const curveReplies = new Map(), curveLoads = new Map();
+    let viewRequest = 0;
+
+    function curvesOnMainThread(view) {
+      return new Promise((resolve, reject) => setTimeout(() => {
+        try { resolve(view === 'hs' ? buildDiagram() : view === 'tv' ? buildDiagramTV(D) : buildDiagramTS(D)); }
+        catch (error) { reject(error); }
+      }, 0));
+    }
+
+    function requestCurves(view) {
+      if (workerUnavailable) return curvesOnMainThread(view);
+      if (!curveWorker) {
+        try {
+          curveWorker = new Worker(new URL('diagramas-worker.js', document.baseURI));
+          curveWorker.onmessage = ({ data }) => {
+            const pending = curveReplies.get(data.view);
+            if (!pending) return;
+            curveReplies.delete(data.view);
+            if (data.error) pending.reject(Error(data.error));
+            else pending.resolve(data.data);
+          };
+          curveWorker.onerror = event => {
+            event.preventDefault();
+            workerUnavailable = true;
+            curveWorker.terminate();
+            for (const [view, { resolve, reject }] of curveReplies) curvesOnMainThread(view).then(resolve, reject);
+            curveReplies.clear();
+          };
+        } catch {
+          workerUnavailable = true;
+          return curvesOnMainThread(view);
+        }
+      }
+      return new Promise((resolve, reject) => {
+        curveReplies.set(view, { resolve, reject });
+        curveWorker.postMessage(view);
+      });
+    }
+
+    function hasDiagram(view) {
+      return Boolean(view === 'hs' ? D : view === 'tv' ? DT : DTS);
+    }
+
+    function loadDiagram(view) {
+      if (hasDiagram(view)) return Promise.resolve();
+      if (curveLoads.has(view)) return curveLoads.get(view);
+      const baseReady = view === 'hs' ? Promise.resolve() : loadDiagram('hs');
+      const loading = baseReady.then(() => requestCurves(view)).then(data => {
+        if (view === 'tv') { DT = data; seriesTV(); }
+        else if (view === 'ts') { DTS = data; seriesTS(); }
+        else {
+          D = data;
+          const previous = SER;
+          series();
+          SERHS = SER;
+          SER = previous;
+        }
+      }).finally(() => curveLoads.delete(view));
+      curveLoads.set(view, loading);
+      return loading;
+    }
+
+    function setView(v) {
+      window.esquemaEquipo?.hide();
+      const request = ++viewRequest;
+      const go = () => {
+        if (request !== viewRequest) return false;
+        VIEW = v;
+        document.body.dataset.view = v;
+        SER = v === 'tv' ? SERTV : (v === 'ts' ? SERTS : SERHS);
+        FAM = v === 'tv' ? FAM_TV : (v === 'ts' ? FAM_TS : FAM_HS);
+        V0 = v === 'tv' ? V0TV : (v === 'ts' ? V0TS : V0HS);
+        V = window.equipos?.active && window.equipos.result ? window.equipos.viewport() : { ...V0 };
+        hv = -1; probe = null;
+        $('vHS').className = v === 'hs' ? 'on' : '';
+        $('vTS').className = v === 'ts' ? 'on' : '';
+        $('vTV').className = v === 'tv' ? 'on' : '';
+        clearProbeReading();
+        $('busy').style.display = 'none';
+        legend(); draw();
+        return true;
+      };
+      if (hasDiagram(v)) return Promise.resolve(go());
+      $('busy').style.display = 'flex';
+      const label = { hs: 'h–s', ts: 'T–s', tv: 'T–v' }[v];
+      $('busy').textContent = `Calculando diagrama ${label} con IAPWS-IF97…`;
+      return loadDiagram(v).then(go, error => {
+        if (request === viewRequest) $('busy').textContent = 'Error: ' + error.message;
+        return false;
+      });
+    }
+
+    function ensureDiagram() {
+      if (!viewRequest) setView('hs');
+    }
+    $('vHS').onclick = () => setView('hs');
+    $('vTS').onclick = () => setView('ts');
+    $('vTV').onclick = () => setView('tv');
+
+    // Sonda en diagrama T-s (Temperatura vs Entropía específica)
+    function probeStateTS(s, Tc) {
+      const T = Tc + 273.15;
+      if (!(T >= 273.16 && T <= 1073.15) || !(s >= -0.5 && s <= 12)) return null;
+      try {
+        if (T < TC) {
+          const S = satProps(T);
+          if (s >= S.f.s && s <= S.g.s) {
+            const x = (s - S.f.s) / (S.g.s - S.f.s);
+            const xc = Math.min(1, Math.max(0, x));
+            return full(S.p, T, { h: S.f.h + xc * (S.g.h - S.f.h), s, v: S.f.v + xc * (S.g.v - S.f.v) }, rg(xc), xc);
+          }
+          if (s < S.f.s) {
+            const sMin = r1(T, 100).s;
+            if (s < sMin - 0.05) return null;
+            const p = bis(q => r1(T, q).s - s, S.p, 100, 45);
+            return full(p, T, r1(T, p), 'Líquido comprimido', null);
+          }
+          const sMax = r2(T, 1e-4).s;
+          if (s > sMax + 0.05) return null;
+          const p = bis(q => r2(T, q).s - s, 1e-4, S.p, 45);
+          return full(p, T, r2(T, p), 'Vapor sobrecalentado', null);
+        }
+        const sMin = props(T, 100).s, sMax = props(T, 1e-4).s;
+        if (s < sMin - 0.05 || s > sMax + 0.05) return null;
+        const p = bis(q => props(T, q).s - s, 1e-4, 100, 50);
+        const st = props(T, p);
+        return full(p, T, st, p >= PC ? 'Fluido supercrítico' : 'Vapor sobrecalentado', null);
+      } catch (e) { return null; }
+    }
+
+    function applyDragTS(id, val) {
+      if (!R) return;
+      if (id === 's2r') {
+        const p2 = R.s2s.P / 10, a = R.s1, b = R.s2s;
+        const ss = e => { try { return solvePX(p2, 'h', a.h - e * (a.h - b.h)).s; } catch (e) { return 0; } };
+        let lo = 0.01, hi = 1;
+        for (let i = 0; i < 26; i++) { const mid = (lo + hi) / 2; if (ss(mid) > val) lo = mid; else hi = mid; }
+        $('eta').value = Math.round((lo + hi) / 2 * 200) / 2;
+        syncR('eta'); calc(true);
+      } else {
+        const p1 = R.s1.P / 10, s1 = R.s1.s;
+        const Ts = p => { try { return solvePX(p, 's', s1).T_C; } catch (e) { return 0; } };
+        let lo = Math.log(0.001), hi = Math.log(p1 * 0.999);
+        for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (Ts(Math.exp(mid)) < val) lo = mid; else hi = mid; }
+        $('p2').value = +(Math.exp((lo + hi) / 2) * 10).toPrecision(3);
+        syncR('p2'); calc(true);
+      }
+    }
+
+    // Sonda robusta en diagrama T-v (Temperatura vs Volumen Específico)
+    function probeStateTV(v, Tc) {
+      const T = Tc + 273.15;
+      if (!(T >= 273.16 && T <= 1073.15) || !(v > 0)) return null;
+      try {
+        if (T < TC) {
+          const S = satProps(T);
+          if (v >= S.f.v && v <= S.g.v) {
+            const x = (v - S.f.v) / (S.g.v - S.f.v);
+            const xc = Math.min(1, Math.max(0, x));
+            return {
+              P: S.p * 10,
+              T,
+              T_C: Tc,
+              h: S.f.h + xc * (S.g.h - S.f.h),
+              s: S.f.s + xc * (S.g.s - S.f.s),
+              v,
+              rho: 1 / v,
+              x: xc,
+              region: xc <= 1e-4 ? 'Líquido saturado (x = 0)' : xc >= 0.9999 ? 'Vapor saturado (x = 1)' : 'Mezcla líquido-vapor (vapor húmedo)'
+            };
+          }
+          if (v < S.f.v) {
+            const v_min = r1(T, 100).v;
+            if (v < v_min * 0.98) return null;
+            const p = bis(q => r1(T, q).v - v, S.p, 100, 45);
+            const st = r1(T, p);
+            return {
+              P: p * 10,
+              T,
+              T_C: Tc,
+              h: st.h,
+              s: st.s,
+              v: st.v,
+              rho: 1 / st.v,
+              x: null,
+              region: 'Líquido comprimido'
+            };
+          }
+          // Vapor sobrecalentado subcrítico (v > S.g.v)
+          const v_max = r2(T, 1e-4).v;
+          if (v > v_max * 1.05) return null;
+          const p = bis(q => r2(T, q).v - v, 1e-4, S.p, 45);
+          const st = r2(T, p);
+          return {
+            P: p * 10,
+            T,
+            T_C: Tc,
+            h: st.h,
+            s: st.s,
+            v: st.v,
+            rho: 1 / st.v,
+            x: null,
+            region: 'Vapor sobrecalentado'
+          };
+        }
+        // Supercrítico T >= TC
+        const v_min = props(T, 100).v;
+        const v_max = props(T, 1e-4).v;
+        if (v < v_min * 0.98 || v > v_max * 1.05) return null;
+        const p = bis(q => props(T, q).v - v, 1e-4, 100, 50);
+        const st = props(T, p);
+        return {
+          P: p * 10,
+          T,
+          T_C: Tc,
+          h: st.h,
+          s: st.s,
+          v: st.v,
+          rho: 1 / st.v,
+          x: null,
+          region: p >= PC ? 'Fluido supercrítico' : 'Vapor sobrecalentado'
+        };
+      } catch (e) { return null; }
+    }
+
+    // Sonda de estado libre en diagrama de Mollier (s, h)
+    function probeState(s, h) {
+      if (h < 0 || h > 4200 || s < 0 || s > 12) return null;
+      try {
+        // 1. Probar mezcla bifásica
+        let lo = 273.16, hi = TC;
+        const f_lo = (h - satProps(lo).f.h) - lo * (s - satProps(lo).f.s);
+        const f_hi = (h - satProps(hi).f.h) - hi * (s - satProps(hi).f.s);
+        if ((f_lo <= 0 && f_hi >= 0) || (f_lo >= 0 && f_hi <= 0)) {
+          const T = bis(t => {
+            const S = satProps(t);
+            return (h - S.f.h) - t * (s - S.f.s);
+          }, lo, hi, 42);
+          const S = satProps(T);
+          const x = (s - S.f.s) / (S.g.s - S.f.s);
+          if (x >= -0.015 && x <= 1.015) {
+            const xc = Math.min(1, Math.max(0, x));
+            return full(S.p, T, {
+              h: S.f.h + xc * (S.g.h - S.f.h),
+              s: S.f.s + xc * (S.g.s - S.f.s),
+              v: S.f.v + xc * (S.g.v - S.f.v)
+            }, rg(xc), xc);
+          }
+        }
+
+        // 2. Probar región monofásica (líquido o vapor sobrecalentado)
+        const so = p => solvePX(p, 'h', h);
+        const lo0 = Math.log(0.001), hi0 = Math.log(100);
+        let sl = so(Math.exp(lo0)).s, sh;
+        try { sh = so(Math.exp(hi0)).s; } catch (e) { sh = -1; }
+        if (s > sl || s < sh) return null;
+        let p_lo = lo0, p_hi = hi0;
+        for (let i = 0; i < 42; i++) {
+          const mid = (p_lo + p_hi) / 2;
+          if (so(Math.exp(mid)).s > s) p_lo = mid; else p_hi = mid;
+        }
+        const st = so(Math.exp((p_lo + p_hi) / 2));
+        return Math.abs(st.s - s) < 8e-3 ? st : null;
+      } catch (e) { return null; }
+    }
+
+    function applyDragTV(id, v) {
+      if (!R) return;
+      if (id === 's2r') {
+        const p2 = R.s2s.P / 10, h1 = R.s1.h, h2s = R.s2s.h, vv = e => solvePX(p2, 'h', h1 - e * (h1 - h2s)).v;
+        let lo = 0.01, hi = 1;
+        try {
+          if (v >= vv(lo)) { hi = lo; }
+          else if (v <= vv(hi)) { lo = hi; }
+          else for (let i = 0; i < 26; i++) {
+            const mid = (lo + hi) / 2;
+            if (vv(mid) > v) lo = mid; else hi = mid;
+          }
+        } catch (e) { return; }
+        $('eta').value = Math.round((lo + hi) / 2 * 200) / 2;
+        syncR('eta'); calc(true);
+      } else {
+        const p1 = R.s1.P / 10, s1 = R.s1.s, vs = p => solvePX(p, 's', s1).v;
+        let lo = Math.log(0.001), hi = Math.log(p1 * 0.999);
+        try {
+          if (v >= vs(Math.exp(lo))) { hi = lo; }
+          else if (v <= vs(Math.exp(hi))) { lo = hi; }
+          else for (let i = 0; i < 30; i++) {
+            const mid = (lo + hi) / 2;
+            if (vs(Math.exp(mid)) > v) lo = mid; else hi = mid;
+          }
+        } catch (e) { return; }
+        $('p2').value = +(Math.exp((lo + hi) / 2) * 10).toPrecision(3);
+        syncR('p2'); calc(true);
+      }
+    }
+
+    function logTicks(X, m, ph) {
+      let o = '';
+      const k0 = Math.floor(V.x0), k1 = Math.ceil(V.x1), span = V.x1 - V.x0;
+      for (let k = k0; k <= k1; k++) {
+        for (let q = 1; q <= 9; q++) {
+          const x = k + Math.log10(q);
+          if (x < V.x0 || x > V.x1) continue;
+          const maj = q === 1, px = X(x);
+          o += `<line x1="${px}" x2="${px}" y1="${m.t}" y2="${m.t + ph}" class="gl" ${maj ? '' : 'opacity=".45"'}/>`;
+          if (maj || (span < 2.6 && (q === 2 || q === 5)) || span < 1.1) {
+            o += `<text x="${px}" y="${m.t + ph + 16}" text-anchor="middle" font-size="11" class="tk">${fmtTick(q * 10 ** k)}</text>`;
+          }
+        }
+      }
+      return o;
+    }
+
+    const ns = r => {
+      const e = 10 ** Math.floor(Math.log10(r / 8)), q = r / 8 / e;
+      return (q < 1.5 ? 1 : q < 3.5 ? 2 : q < 7.5 ? 5 : 10) * e;
+    };
+
+    const turbineTrajectories = [
+      { id: 'turbina-0', label: 'Expansión ideal', color: SCOL.s2s },
+      { id: 'turbina-1', label: 'Expansión real', color: SCOL.s2r, dashed: true }
+    ];
+
+    function trajectoryEntries() {
+      return window.equipos?.active ? window.equipos.trajectories() : turbineTrajectories;
+    }
+
+    function legendButton(key, label, color, hidden, dashed = false) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = dashed ? 'lg is-dashed' : 'lg';
+      button.dataset.g = key;
+      button.setAttribute('aria-pressed', String(!hidden));
+      button.style.setProperty('--legend-color', color);
+      button.textContent = label;
+      return button;
+    }
+
+    function trajectoryLegend() {
+      $('trajectory-legend').replaceChildren(...trajectoryEntries().map(({ id, label, color, dashed }) =>
+        legendButton(id, label, color, hiddenTrajectories[id], dashed)));
+    }
+
+    function legend() {
+      $('legend').replaceChildren(...FAM.map(([id, label, color]) =>
+        legendButton(id, label, color, hid[id], !['sat', 'p'].includes(id))));
+      trajectoryLegend();
+    }
+
+    function processVisual(id, color, dashed) {
+      return `<g id="motion-${id}" style="color:${color};display:none" aria-hidden="true" pointer-events="none">
+        <path class="process-trail-glow"/><path class="process-trail"${dashed ? ' stroke-dasharray="7 4"' : ''}/>
+        <g class="process-cursor"><path d="M-9 -7 9 0-9 7-5 0Z"/></g></g>`;
+    }
+
+    function updateProcessVisual(id, points, progress, moving = true) {
+      const [x, y] = pathAt(points, progress);
+      const group = $(`motion-${id}`);
+      if (!group) return [x, y];
+      group.style.display = progress > 0 ? '' : 'none';
+      if (!progress) return [x, y];
+      G.tracks ??= {};
+      if (!G.tracks[id]) {
+        let d = '';
+        G.tracks[id] = {
+          trails: [...group.querySelectorAll('.process-trail, .process-trail-glow')],
+          cursor: group.querySelector('.process-cursor'),
+          prefixes: points.map(([px, py], index) =>
+            d += `${index ? 'L' : 'M'}${G.X(px).toFixed(1)} ${G.Y(py).toFixed(1)}`)
+        };
+      }
+      const { trails, cursor, prefixes } = G.tracks[id];
+      const px = G.X(x), py = G.Y(y);
+      const index = Math.min(points.length - 2, Math.floor(progress * (points.length - 1)));
+      const d = `${prefixes[index]}L${px.toFixed(1)} ${py.toFixed(1)}`;
+      for (const path of trails) path.setAttribute('d', d);
+      cursor.style.display = moving ? '' : 'none';
+      if (moving) {
+        const [a, b] = points[index], [c, d] = points[index + 1];
+        const angle = Math.atan2(G.Y(d) - G.Y(b), G.X(c) - G.X(a)) * 180 / Math.PI;
+        cursor.setAttribute('transform', `translate(${px} ${py}) rotate(${angle})`);
+      }
+      return [x, y];
+    }
+
+    // ===== RENDERIZADO GRÁFICO CIENTÍFICO (SVG) =====
+    let drawFrame = 0;
+    function scheduleDraw() {
+      if (!drawFrame) drawFrame = requestAnimationFrame(draw);
+    }
+
+    function draw() {
+      if (drawFrame) { cancelAnimationFrame(drawFrame); drawFrame = 0; }
+      if (window.esquemaEquipo?.active && !document.body.classList.contains('capture-diagrams')) {
+        window.esquemaEquipo.render();
+        return;
+      }
+      if (!D || (document.body.hasAttribute('data-yt-entry') && !document.body.classList.contains('capture-diagrams'))) return;
+      const el = $('plot'), W = el.clientWidth, H = el.clientHeight;
+      if (!W || !H) return;
+      const mob = W < 640 || H < 340,
+        m = { l: mob ? 54 : 66, r: mob ? 12 : 24, t: mob ? 10 : 16, b: mob ? 40 : 48 },
+        pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const X = s => m.l + (s - V.x0) / (V.x1 - V.x0) * pw,
+        Y = h => m.t + (1 - (h - V.y0) / (V.y1 - V.y0)) * ph;
+      G = { m, pw, ph, X, Y, W, H, curvePixels: [] };
+
+      const placed = [];
+      const lab = (t, x, y, c, anc) => {
+        const w = t.length * (mob ? 5.2 : 6.0) + 4;
+        let a = anc || 'start', px = a === 'start' ? x + 5 : x - 5;
+        if (a === 'start' && px + w > m.l + pw) { a = 'end'; px = x - 5; }
+        for (const dy of [-4, -16, 9, -28, 21, -40]) {
+          const r = [a === 'start' ? px : px - w, y + dy - 9, w, 12];
+          if (r[0] < m.l + 2 || r[0] + w > m.l + pw - 2 || r[1] < m.t + 2 || r[1] + 12 > m.t + ph - 2) continue;
+          if (placed.some(q => r[0] < q[0] + q[2] && r[0] + r[2] > q[0] && r[1] < q[1] + q[3] && r[1] + r[3] > q[1])) continue;
+          placed.push(r);
+          return `<text class="lb" x="${px.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${a}" style="fill:${c}">${t}</text>`;
+        }
+        return '';
+      };
+
+      let o = `<svg width="${W}" height="${H}" font-family="Inter,system-ui,sans-serif"><defs><clipPath id="cp"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}"/></clipPath></defs><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" class="pbg"/>`;
+      const xs = ns(V.x1 - V.x0), ys = ns(V.y1 - V.y0);
+      if (VIEW === 'tv') {
+        o += logTicks(X, m, ph);
+      } else {
+        for (let v = Math.ceil(V.x0 / xs) * xs; v <= V.x1 + 1e-9; v += xs) {
+          o += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t + ph}" class="gl"/><text x="${X(v)}" y="${m.t + ph + 16}" text-anchor="middle" font-size="11" class="tk">${+v.toFixed(3)}</text>`;
+        }
+      }
+      for (let v = Math.ceil(V.y0 / ys) * ys; v <= V.y1 + 1e-9; v += ys) {
+        o += `<line y1="${Y(v)}" y2="${Y(v)}" x1="${m.l}" x2="${m.l + pw}" class="gl"/><text y="${Y(v) + 4}" x="${m.l - 8}" text-anchor="end" font-size="11" class="tk">${+v.toFixed(3)}</text>`;
+      }
+
+      o += `<g clip-path="url(#cp)">`;
+      let lb = '';
+      const paths = [];
+      SER.forEach((c, idx) => {
+        if (hid[c.g]) return;
+        const pixels = new Float32Array(c.s.length * 2);
+        let d = '', pen = false, li = -1, fi = -1;
+        for (let i = 0; i < c.s.length; i++) {
+          if (c.s[i] === null) { pen = false; pixels[2 * i] = NaN; continue; }
+          const px = X(c.s[i]), py = Y(c.h[i]);
+          pixels[2 * i] = px;
+          pixels[2 * i + 1] = py;
+          d += (pen ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+          pen = true; li = i; if (fi < 0) fi = i;
+        }
+        G.curvePixels[idx] = pixels;
+        const on = idx === hv, dim = hv >= 0 && !on && c.g !== 'sat';
+        paths.push(`<path data-curve="${idx}" d="${d}" fill="none" style="stroke:${col(c.g)}" stroke-width="${on ? c.w + 1.8 : c.w}" ${c.dash ? `stroke-dasharray="${c.dash}"` : ''} opacity="${dim ? .35 : 1}" stroke-linejoin="round"/>`);
+        if (c.lab) {
+          const k = c.first ? fi : li;
+          if (k >= 0) c._l = [X(c.s[k]), Y(c.h[k])];
+        } else c._l = null;
+      });
+      o += paths.join('');
+
+      for (const g of ['p', 'T', 'x', 'v', 's']) {
+        SER.forEach(c => {
+          if (c.g === g && !hid[g] && c._l) lb += lab(c.lab, c._l[0], c._l[1], col(g), c.first ? 'end' : 'start');
+        });
+      }
+
+      // Rótulos de regiones termodinámicas
+      const rl = (t, s, h) => {
+        const w = t.length * 6.4, x = Math.min(Math.max(X(s), m.l + w / 2 + 4), m.l + pw - w / 2 - 4);
+        return `<text class="rl" x="${x}" y="${Y(h)}" text-anchor="middle">${t}</text>`;
+      };
+      lb += VIEW === 'tv'
+        ? rl('Mezcla líquido–vapor', Math.log10(0.03), 150) + rl('Vapor sobrecalentado', Math.log10(9), 620)
+        : (VIEW === 'ts'
+          ? rl('Líquido comprimido', 1.0, 160) + rl('Mezcla líquido–vapor (vapor húmedo)', 4.2, 180) + rl('Vapor sobrecalentado', 7.5, 550)
+          : rl('Líquido comprimido', 1.0, 1100) + rl('Mezcla líquido–vapor (vapor húmedo)', 6.8, 1750) + rl('Vapor sobrecalentado', 9.3, 3350) + rl('Región supercrítica', 4.1, 3500));
+
+      // Marcador exacto del Punto Crítico
+      if (D.crit) {
+        const cx = X(VIEW === 'tv' ? Math.log10(1 / RHOC) : D.crit.s),
+          cy = Y(VIEW === 'hs' ? D.crit.h : D.crit.T);
+        lb += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#e0407f" style="stroke:var(--plotbg)" stroke-width="2"/><text class="lb" x="${VIEW === 'tv' ? cx + 11 : cx - 10}" y="${cy - 9}" text-anchor="${VIEW === 'tv' ? 'start' : 'end'}" fill="#e0407f" style="font:700 11px Inter,sans-serif;stroke-width:3.4px">${mob ? 'Punto crítico' : 'Punto crítico · ' + D.crit.T.toFixed(3) + ' °C · ' + D.crit.p.toFixed(2) + ' bar'}</text>`;
+      }
+      o += lb;
+
+      // Las trayectorias de los equipos comparten el mismo SVG y sus coordenadas.
+      const equipment = window.equipos?.active ? window.equipos : null;
+      if (equipment ? equipment.result : R) {
+        const tv = VIEW === 'tv', ts = VIEW === 'ts';
+
+        const arrow = (pts, k, dashed = false, branch = false) => {
+          const q = pts.map(p => [X(p[0]), Y(p[1])]);
+          const sg = []; let Lt = 0;
+          for (let i = 1; i < q.length; i++) {
+            const l = Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]);
+            sg.push(l); Lt += l;
+          }
+          let tg = Lt * 0.58, i = 0;
+          while (i < sg.length - 1 && tg > sg[i]) { tg -= sg[i]; i++; }
+          const f = sg[i] ? tg / sg[i] : 0,
+            dx = q[i + 1][0] - q[i][0], dy = q[i + 1][1] - q[i][1],
+            L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L,
+            px = q[i][0] + dx * f, py = q[i][1] + dy * f;
+          const line = `<path class="process-base" d="M${q.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}" fill="none" stroke="${k}" stroke-width="${branch ? 2 : 3.6}" ${dashed ? 'stroke-dasharray="7 3"' : ''} stroke-linecap="round" stroke-linejoin="round"/>`;
+          const head = `<polygon class="process-direction" points="${px + ux * 10},${py + uy * 10} ${px - ux * 5 - uy * 5},${py - uy * 5 + ux * 5} ${px - ux * 5 + uy * 5},${py - uy * 5 - ux * 5}" fill="${k}"/>`;
+          return branch ? `<g opacity=".72" class="regenerative-branch">${line}${head}</g>` : line + head;
+        };
+
+        if (equipment) {
+          o += equipment.plotOverlay(arrow, X, Y);
+        } else {
+          const P_paths = tv ? tvPaths() : (ts ? tsPaths() : hsPaths());
+          for (const [index, points] of [P_paths.ideal, P_paths.real].entries()) {
+            const { id, color, dashed } = turbineTrajectories[index];
+            if (!hiddenTrajectories[id]) o += arrow(points, color, dashed) + processVisual(id, color, dashed);
+          }
+  
+          ['s1', 's2s', 's2r'].forEach(id => {
+            const s = R[id], k = SCOL[id], dr = id !== 's1', [qx, qy] = ptc(s), cur = tv ? 'ew-resize' : 'ns-resize';
+            o += (dr ? `<circle cx="${X(qx)}" cy="${Y(qy)}" r="13" fill="${k}" fill-opacity=".14" stroke="${k}" stroke-opacity=".5" data-id="${id}" style="cursor:${cur}"/>` : '') +
+              `<circle cx="${X(qx)}" cy="${Y(qy)}" r="7.5" fill="${k}" stroke-width="2.2" data-id="${id}" style="stroke:var(--plotbg);cursor:${dr ? cur : 'pointer'}"><title>${PT_NAME[id]}${dr ? (tv ? ' (arrastre horizontalmente)' : ' (arrastre verticalmente)') : ''}</title></circle>` +
+              `<text class="lb" x="${X(qx) + 14}" y="${Y(qy) + 5}" font-size="14" fill="${k}" style="font:700 14px Inter,sans-serif;stroke-width:3.6px">${svgPN(id)}</text>`;
+          });
+  
+        }
+      }
+
+      // Sonda activa
+      if (probe) {
+        const px = X(probe.s), py = Y(probe.h);
+        o += `<g stroke="#7b3fe4" stroke-width="2"><line x1="${px - 8}" x2="${px + 8}" y1="${py}" y2="${py}"/><line y1="${py - 8}" y2="${py + 8}" x1="${px}" x2="${px}"/></g><circle cx="${px}" cy="${py}" r="4" fill="#fff" stroke="#7b3fe4" stroke-width="2"/>`;
+      }
+
+      o += `<g id="xh" style="display:none" class="xhg" stroke-dasharray="3 4"><line id="xh1" y1="${m.t}" y2="${m.t + ph}"/><line id="xh2" x1="${m.l}" x2="${m.l + pw}"/></g></g>`;
+      o += `<rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" class="bd" stroke-width="1.2"/><text x="${m.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="${mob ? 11.5 : 12.5}" font-weight="600" class="at">${VIEW === 'tv' ? 'Volumen específico, <tspan font-style="italic" font-family="Cambria Math,STIX Two Text,serif" font-size="14">v</tspan>  (m³/kg · escala log)' : 'Entropía específica, <tspan font-style="italic" font-family="Cambria Math,STIX Two Text,serif" font-size="14">s</tspan>  (kJ/kg·K)'}</text><text transform="translate(${mob ? 12 : 15} ${m.t + ph / 2}) rotate(-90)" text-anchor="middle" font-size="${mob ? 11.5 : 12.5}" font-weight="600" class="at">${(VIEW === 'tv' || VIEW === 'ts') ? 'Temperatura, <tspan font-style="italic" font-family="Cambria Math,STIX Two Text,serif" font-size="14">T</tspan>  (°C)' : 'Entalpía específica, <tspan font-style="italic" font-family="Cambria Math,STIX Two Text,serif" font-size="14">h</tspan>  (kJ/kg)'}</text></svg>`;
+      el.innerHTML = o;
+      G.curveNodes = [...el.querySelectorAll('[data-curve]')];
+      step();
+    }
+
+    // Paso de animación físico
+    function step() {
+      if (window.esquemaEquipo?.active && !document.body.classList.contains('capture-diagrams')) {
+        window.esquemaEquipo.step();
+        return;
+      }
+      $('plot').classList.toggle('is-tracing', anim.t > 0);
+      if (window.equipos?.active) return window.equipos.step();
+      if (!R || !G.X) return;
+      const t = anim.t;
+      const P = VIEW === 'tv' ? tvPaths() : VIEW === 'ts' ? tsPaths() : hsPaths();
+      const [quantity, unit] = VIEW === 'hs' ? ['h', 'kJ/kg'] : ['T', '°C'];
+      const readings = [P.ideal, P.real].flatMap((points, index) => {
+        const { id, color } = turbineTrajectories[index];
+        if (hiddenTrajectories[id]) return [];
+        const [, y] = updateProcessVisual(id, points, t);
+        return `<span style="--process-reading:${color}">${sb(quantity, index === 0 ? 'ideal' : 'real')} <b>${y.toFixed(1)} ${unit}</b></span>`;
+      });
+      $('prog').value = Math.round(t * 1000);
+      $('progtxt').innerHTML = t > 0 ? `Avance ${Math.round(t * 100)} % ${readings.join('')}` : 'Inicia la animación o arrastra para recorrer la expansión.';
+    }
+
+    function fit() {
+      if (window.equipos?.active) {
+        if (window.equipos.result) { V = window.equipos.viewport(); draw(); }
+        return;
+      }
+      if (!R) return;
+      const tv = VIEW === 'tv', ts = VIEW === 'ts',
+        A = [R.s1, R.s2s, R.s2r].map(a => tv ? cdv(a) : (ts ? cdts(a) : [a.s, a.h])),
+        xs = A.map(a => a[0]), ys = A.map(a => a[1]),
+        x0 = Math.min(...xs), x1 = Math.max(...xs),
+        y0 = Math.min(...ys), y1 = Math.max(...ys),
+        dx = Math.max(x1 - x0, tv ? 0.9 : (ts ? 1.2 : 1.0)),
+        dy = Math.max(y1 - y0, (tv || ts) ? 110 : 450),
+        cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      V = { x0: cx - dx * 1.2, x1: cx + dx * 1.2, y0: cy - dy * 1.1, y1: cy + dy * 1.1 };
+      draw();
+    }
+
+    // ===== PANELES DE INFORMACIÓN Y RESULTADOS =====
+    const stateProperties = [
+      ['P', 'P', 'Presión', 'bar', 3, 2], ['T', 'T_C', 'Temperatura', '°C', 2, 1],
+      ['h', 'h', 'Entalpía específica', 'kJ/kg', 2, 1], ['s', 's', 'Entropía específica', 'kJ/kg·K', 4, 4],
+      ['v', 'v', 'Volumen específico', 'm³/kg', 6, 4], ['x', 'x', 'Calidad de vapor', '', 4, 4]
+    ];
+
+    function stateSymbol(code, tag) {
+      const mark = document.createElement(tag);
+      const subscript = /^(\d)([sr])$/.exec(code);
+      if (subscript) {
+        const sub = document.createElement('sub');
+        sub.textContent = subscript[2];
+        mark.append(subscript[1], sub);
+      } else mark.textContent = code;
+      return mark;
+    }
+
+    function renderStates(points, turbine = false, showLabels = false) {
+      const matrix = document.createElement('div');
+      matrix.className = 'state-matrix';
+      if (points.length > 3) {
+        matrix.tabIndex = 0;
+        matrix.setAttribute('role', 'region');
+        matrix.setAttribute('aria-label', 'Tabla de estados termodinámicos');
+      }
+      const table = document.createElement('table');
+      const heading = table.createTHead().insertRow();
+      const propertyHeader = document.createElement('th');
+      propertyHeader.scope = 'col';
+      propertyHeader.setAttribute('aria-label', 'Propiedad');
+      heading.append(propertyHeader);
+      const phases = document.createElement('div');
+      phases.className = 'state-phases';
+      for (const { symbol, label, color, state } of points) {
+        const header = document.createElement('th');
+        const chip = stateSymbol(symbol, 'span');
+        header.scope = 'col';
+        header.title = label;
+        header.setAttribute('aria-label', symbol + ' · ' + label);
+        chip.className = 'chip';
+        chip.style.setProperty('--c', color);
+        header.append(chip);
+        heading.append(header);
+        const phase = document.createElement('div');
+        phase.className = 'pill';
+        phase.style.setProperty('--c', color);
+        phase.append(stateSymbol(symbol, 'b'), ' · ' + (showLabels ? label + ' · ' : '') + state.region);
+        phases.append(phase);
+      }
+      const body = table.createTBody();
+      for (const [symbol, key, label, unit, digits, turbineDigits] of stateProperties) {
+        const row = body.insertRow();
+        const name = document.createElement('th');
+        const notation = document.createElement('i');
+        notation.className = 'v';
+        notation.textContent = symbol;
+        name.scope = 'row';
+        name.title = label;
+        name.setAttribute('aria-label', label + (unit ? ', ' + unit : ''));
+        name.append(notation, unit ? ' ' + unit : '');
+        row.append(name);
+        for (const { state } of points) {
+          const value = state[key];
+          row.insertCell().textContent = !Number.isFinite(value) ? '—'
+            : turbine && key === 'v' ? value.toPrecision(4) : f(value, turbine ? turbineDigits : digits);
+        }
+      }
+      matrix.append(table);
+      $('tbl').replaceChildren(matrix, phases);
+    }
+
+    function clearProbeReading() {
+      const reading = $('probe-reading');
+      if (!reading.hasAttribute('data-measured')) return;
+      reading.removeAttribute('data-measured');
+      const prompt = document.createElement('p');
+      prompt.className = 'note';
+      prompt.textContent = 'Toca un punto o una curva para consultar sus propiedades.';
+      reading.replaceChildren(prompt);
+      $('diagram-probe').open = false;
+    }
+
+    function showProbeReading(state, label = '', color = '#7b3fe4') {
+      const reading = $('probe-reading');
+      const panel = $('diagram-probe');
+      const phase = document.createElement('p');
+      phase.className = 'pill';
+      phase.style.setProperty('--c', color);
+      phase.textContent = state ? [label, state.region].filter(Boolean).join(' · ')
+        : 'Punto fuera del dominio IAPWS-IF97 implementado.';
+      reading.setAttribute('data-measured', '');
+      reading.replaceChildren(phase);
+      if (state) {
+        const properties = document.createElement('dl');
+        properties.className = 'probe-values';
+        for (const [symbol, key, title, unit, digits] of [...stateProperties, ['ρ', 'rho', 'Densidad', 'kg/m³', 4]]) {
+          const group = document.createElement('div');
+          const name = document.createElement('dt');
+          name.title = title;
+          name.textContent = symbol;
+          const value = document.createElement('dd');
+          const measurement = state[key];
+          value.textContent = !Number.isFinite(measurement) ? '—'
+            : (key === 'v' ? measurement.toPrecision(5) : f(measurement, digits)) + (unit ? ' ' + unit : '');
+          group.append(name, value);
+          properties.append(group);
+        }
+        reading.append(properties);
+      }
+      panel.open = true;
+      if (panel.getBoundingClientRect().top >= $('mid').getBoundingClientRect().bottom) {
+        panel.querySelector('summary').scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function render() {
+      const a = R.s1, b = R.s2s, c = R.s2r;
+      const kp = (l, v, u, c) => `<div class="kpi" style="--c:${c}"><span>${l}</span><b>${v}</b><em>${u}</em></div>`;
+      $('kpi').innerHTML =
+        kp(sb('w', 't,s') + ' ideal', f(R.ws, 1), 'kJ/kg', SCOL.s2s) +
+        kp(sb('w', 't,r') + ' real', f(R.wr, 1), 'kJ/kg', SCOL.s2r) +
+        kp('Δ' + sb('w', 't') + ' perdido', f(R.dw, 1), 'kJ/kg', '#c0392b') +
+        kp('Δ<i class=v>s</i> generada', f(R.ds, 4), 'kJ/kg·K', '#7b3fe4');
+
+      renderStates(['s1', 's2s', 's2r'].map(id => ({
+        symbol: PS[id], label: PT_NAME[id], color: SCOL[id], state: R[id]
+      })), true);
+
+      // Advertencias operacionales (sin emojis, con iconos SVG limpios)
+      const iw = $('inletWarn');
+      if (R.isCompressedLiquid) {
+        iw.style.display = 'flex';
+        iw.innerHTML = '<span class="warn-head"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg> Advertencia termodinámica:</span> <div>El estado de entrada corresponde a <b>líquido comprimido</b>. Las turbinas industriales operan con vapor sobrecalentado o saturado seco para evitar choque hidráulico y erosión de álabes.</div>';
+      } else {
+        iw.style.display = 'none';
+      }
+
+      const ow = $('outletWarn');
+      if (R.lowQualityWarning) {
+        ow.style.display = 'flex';
+        ow.innerHTML = `<span class="warn-head"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg> Alerta de condensación:</span> <div>El título en el escape es <b>x = ${f(c.x, 3)}</b> (&lt; 0.88). Una humedad &gt; 12 % genera alta erosión por impacto de gotas en los últimos álabes.</div>`;
+      } else {
+        ow.style.display = 'none';
+      }
+
+      const live = `Con una eficiencia isentrópica de ${sb('η', 't')} = <b>${(R.eta * 100).toFixed(1)} %</b>, la entalpía de salida real es ${sb('h', '2r')} = <b>${f(c.h, 1)}</b> kJ/kg (${f(c.h - b.h, 1)} kJ/kg por encima de la ideal ${sb('h', '2s')} = ${f(b.h, 1)} kJ/kg). La entropía se incrementa de ${sb('s', '1')} = ${f(a.s, 4)} a ${sb('s', '2r')} = ${f(c.s, 4)} kJ/kg·K (Δ<i class=v>s</i> = ${f(R.ds, 4)}), lo que reduce el trabajo técnico útil de ${sb('w', 't,s')} = ${f(R.ws, 1)} a ${sb('w', 't,r')} = ${f(R.wr, 1)} kJ/kg. ${R.eta >= 1 ? 'Al 100 %, la expansión real es reversible e isentrópica (sin generación de entropía).' : 'Puede ajustar ' + sb('η', 't') + ' o arrastrar el punto 2r para observar cómo se desplaza hacia la derecha por irreversibilidad.'}`;
+      $('live').innerHTML = live;
+      clearProbeReading();
+      quickSync(); animKpi(); fillAll();
+    }
+
+    // ===== CONTROLES Y PRESETS =====
+    const lm = (lo, hi) => ({
+      to: b => 1000 * Math.log(Math.min(hi, Math.max(lo, b)) / lo) / Math.log(hi / lo),
+      from: v => lo * Math.pow(hi / lo, v / 1000)
+    });
+    const FD = {
+      p1: { r: 'p1r', m: lm(0.02, 1000), d: v => +v.toPrecision(3) },
+      p2: { r: 'p2r', m: lm(0.01, 1000), d: v => +v.toPrecision(3) },
+      T1: { r: 'T1r', d: v => Math.max(.01, Math.round(v)) },
+      x1: { r: 'x1r', d: v => +v.toFixed(2) },
+      eta: { r: 'etar', d: v => Math.round(v * 2) / 2 }
+    };
+
+    function syncR(k) { const d = FD[k]; $(d.r).value = d.m ? d.m.to(+$(k).value) : $(k).value; }
+    Object.keys(FD).forEach(k => {
+      const d = FD[k];
+      $(k).oninput = () => { syncR(k); calc(); };
+      $(d.r).oninput = () => { const v = +$(d.r).value; $(k).value = d.d(d.m ? d.m.from(v) : v); calc(); };
+      syncR(k);
+    });
+
+    function setMode(m) {
+      mode = m;
+      $('mT').className = m === 'T' ? 'on' : '';
+      $('mx').className = m === 'x' ? 'on' : '';
+      $('lT').style.display = m === 'T' ? '' : 'none';
+      $('lx').style.display = m === 'x' ? '' : 'none';
+      calc();
+    }
+    $('mT').onclick = () => setMode('T');
+    $('mx').onclick = () => setMode('x');
+
+    let tm;
+    function calc(now) {
+      clearTimeout(tm);
+      const go = () => {
+        if (window.equipos?.active) return;
+        try {
+          const fields = ['p1', 'p2', 'eta', mode === 'T' ? 'T1' : 'x1'].map($);
+          if (fields.some(field => !Number.isFinite(field.valueAsNumber))) {
+            throw Error('Completa las presiones, el estado de entrada y la eficiencia.');
+          }
+          if (fields.some(field => !field.validity.valid)) {
+            throw Error('Revisa los límites de presión, temperatura, calidad y eficiencia indicados en los campos.');
+          }
+          R = expansion(
+            +$('p1').value / 10,
+            +$('p2').value / 10,
+            $('eta').value / 100,
+            mode === 'T' ? +$('T1').value + 273.15 : undefined,
+            mode === 'x' ? +$('x1').value : undefined
+          );
+          $('err').style.display = 'none';
+          toast();
+          render();
+          draw();
+          anim.t = 0;
+          pause();
+          step();
+        } catch (e) {
+          pause();
+          R = null;
+          $('kpi').replaceChildren();
+          $('tbl').replaceChildren();
+          $('live').textContent = '';
+          $('err').style.display = 'block';
+          $('err').textContent = e.message;
+          draw();
+          toast(e.message);
+        }
+      };
+      now ? go() : tm = setTimeout(go, 60);
+    }
+
+    function setVals(p1, T1, p2, eta, x = null) {
+      $('p1').value = p1;
+      $('p2').value = p2;
+      $('eta').value = eta;
+      if (x != null) {
+        $('x1').value = x;
+        setMode('x');
+      } else {
+        $('T1').value = T1;
+        setMode('T');
+      }
+      Object.keys(FD).forEach(syncR);
+    }
+    $('restore').onclick = () => { setVals(100, 540, 1, 85); V = { ...V0 }; probe = null; draw(); };
+
+    // Presets realistas de ingeniería térmica
+    const PRE = [
+      ["1 · Vapor sobrecalentado convencional", 100, 540, 1, 85, null, "100 bar, 540 °C → 1 bar · η=85%"],
+      ["2 · Ciclo de potencia a vacío (condensación)", 80, 520, 0.05, 88, null, "80 bar, 520 °C → 0.05 bar (vacío) · η=88%"],
+      ["3 · Turbina supercrítica avanzada", 250, 580, 40, 90, null, "250 bar (P > Pc), 580 °C → 40 bar · η=90%"],
+      ["4 · Turbina de contrapresión industrial", 60, 480, 4, 82, null, "60 bar, 480 °C → 4 bar (vapor de proceso) · η=82%"],
+      ["5 · Salida con alta humedad (riesgo de erosión)", 30, 280, 0.05, 75, null, "30 bar, 280 °C → 0.05 bar · x < 0.88 (alerta de álabes)"],
+      ["6 · Expansión isentrópica ideal (100 %)", 100, 540, 1, 100, null, "100 bar, 540 °C → 1 bar · η=100% (Δs = 0)"]
+    ];
+
+    PRE.forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'pre';
+      b.innerHTML = `<span class="pbadge">${p[0][0]}</span><span>${p[0].replace(/^\d · /, '')}<small>${p[6]}</small></span>`;
+      b.onclick = () => {
+        setVals(p[1], p[2], p[3], p[4], p[5]);
+        if (isMob()) showPane('plot');
+      };
+      $('presets').appendChild(b);
+    });
+
+    // ===== ANIMACIÓN Y RITMO =====
+    function play() {
+      if ((window.equipos?.active ? !window.equipos.result : !R) || anim.id) return;
+      if (anim.t >= 1) anim.t = 0;
+      let last = performance.now();
+      const loop = n => {
+        anim.t = Math.min(1, anim.t + (n - last) / (3200 / +$('spd').value));
+        last = n;
+        step();
+        anim.id = anim.t < 1 ? requestAnimationFrame(loop) : null;
+        if (!anim.id) qIcon();
+      };
+      anim.id = requestAnimationFrame(loop);
+      qIcon();
+    }
+    function pause() { cancelAnimationFrame(anim.id); anim.id = null; qIcon(); }
+    $('play').onclick = () => {
+      if (window.equipos?.active === 'rankine' && anim.id !== null) pause();
+      else play();
+    };
+    $('pause').onclick = pause;
+    $('reset').onclick = () => { pause(); anim.t = 0; step(); };
+    $('prog').oninput = () => { pause(); anim.t = $('prog').value / 1000; step(); };
+    $('fit').onclick = fit;
+    $('home').onclick = () => { V = { ...V0 }; draw(); };
+
+    const isMob = () => window.matchMedia('(max-width:900px)').matches;
+    function showPane(p) {
+      document.body.dataset.pane = p;
+      document.querySelectorAll('.pn').forEach(b => {
+        if (b.dataset.pane) {
+          b.classList.toggle('on', b.dataset.pane === p);
+          b.classList.toggle('active', b.dataset.pane === p);
+        }
+      });
+      draw();
+    }
+    document.querySelectorAll('.pn').forEach(b => b.addEventListener('click', () => showPane(b.dataset.pane)));
+
+    window.focusSection = function (id) {
+      if (isMob()) {
+        const paneMap = { pLeft: 'params', mid: 'plot', pRight: 'results' };
+        showPane(paneMap[id] || 'plot');
+      } else {
+        const el = $(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          el.classList.add('section-highlight');
+          setTimeout(() => el.classList.remove('section-highlight'), 1200);
+        }
+      }
+    };
+
+    function qIcon() {
+      const playing = anim.id !== null;
+      $('qplay').innerHTML = playing ? IC.pause : IC.play;
+      const compactPause = playing && window.equipos?.active === 'rankine';
+      const button = $('play');
+      button.querySelector('path').setAttribute('d', compactPause ? 'M6 5h4v14H6zm8 0h4v14h-4z' : 'M7 4.5v15l13-7.5z');
+      button.querySelector('span').textContent = compactPause ? 'Pausar' : 'Iniciar';
+    }
+    $('qplay').onclick = () => { anim.id ? pause() : play(); };
+    qIcon();
+
+    function quickSync() {
+      $('etaQ').value = $('eta').value;
+      $('qeta').textContent = (+$('eta').value).toFixed(1).replace(/\.0$/, '');
+      $('qws').textContent = f(R.ws, 0);
+      $('qwr').textContent = f(R.wr, 0);
+    }
+    $('etaQ').oninput = () => {
+      $('eta').value = $('etaQ').value;
+      syncR('eta');
+      $('qeta').textContent = (+$('etaQ').value).toFixed(1).replace(/\.0$/, '');
+      calc(true);
+    };
+
+    function fillR(el) {
+      const mn = +el.min || 0, mx = +el.max || 100;
+      el.style.setProperty('--p', ((el.value - mn) / (mx - mn) * 100) + '%');
+    }
+    function fillAll() { document.querySelectorAll('input[type=range]').forEach(fillR); }
+    document.addEventListener('input', e => { if (e.target.type === 'range') fillR(e.target); });
+    fillAll();
+
+    const prevK = [];
+    function animKpi() {
+      document.querySelectorAll('#kpi b').forEach((el, i) => {
+        const to = parseFloat(el.textContent), d = (el.textContent.split('.')[1] || '').length, from = prevK[i] == null ? to : prevK[i];
+        prevK[i] = to;
+        if (from === to) return;
+        const t0 = performance.now(), tick = n => {
+          const k = Math.min(1, (n - t0) / 420), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = (from + (to - from) * e).toFixed(d);
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+
+    let tt = 0;
+    function toast(msg) {
+      const t = $('toast');
+      clearTimeout(tt);
+      if (!msg) { t.style.display = 'none'; return; }
+      t.textContent = msg;
+      t.style.display = 'block';
+      tt = setTimeout(() => { t.style.display = 'none'; }, 5000);
+    }
+
+    function zoomBy(k) {
+      const cx = (V.x0 + V.x1) / 2, cy = (V.y0 + V.y1) / 2;
+      V = { x0: cx - (cx - V.x0) * k, x1: cx + (V.x1 - cx) * k, y0: cy - (cy - V.y0) * k, y1: cy + (V.y1 - cy) * k };
+      draw();
+    }
+    $('zin').onclick = () => zoomBy(0.7);
+    $('zout').onclick = () => zoomBy(1.4);
+
+    const curTheme = () => document.documentElement.dataset.theme || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+    function setTheme(t) {
+      document.documentElement.dataset.theme = t;
+      $('theme').innerHTML = t === 'dark' ? IC.sun : IC.moon;
+      document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0b1220' : '#0b2545';
+    }
+    $('theme').onclick = () => setTheme(curTheme() === 'dark' ? 'light' : 'dark');
+    $('theme').innerHTML = curTheme() === 'dark' ? IC.sun : IC.moon;
+
+    // ===== INTERACCIÓN CON EL GRÁFICO (Zoom, Pan, Arrastre de Puntos y Sonda) =====
+    (() => {
+      const el = $('plot');
+      const ptrs = new Map();
+      let pinch = null;
+      const pdist = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; };
+      let drag = null, pd = null, moved = false, pend = null, raf = 0, hoverFrame = 0, hoverPosition;
+      const pos = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      const inv = (px, py) => [V.x0 + (px - G.m.l) / G.pw * (V.x1 - V.x0), V.y0 + (1 - (py - G.m.t) / G.ph) * (V.y1 - V.y0)];
+      const inside = (px, py) => px > G.m.l && px < G.m.l + G.pw && py > G.m.t && py < G.m.t + G.ph;
+
+      function xh(px, py, ok) {
+        const g = $('xh'); if (!g) return;
+        g.style.display = ok ? '' : 'none';
+        if (!ok) return;
+        $('xh1').setAttribute('x1', px); $('xh1').setAttribute('x2', px);
+        $('xh2').setAttribute('y1', py); $('xh2').setAttribute('y2', py);
+      }
+
+      function applyDrag(id, val) {
+        if (!R) return;
+        if (VIEW === 'tv') return applyDragTV(id, val);
+        if (VIEW === 'ts') return applyDragTS(id, VIEW === 'ts' && id === 's2r' ? val : val);
+        const a = R.s1;
+        if (id === 's2r') {
+          const e = Math.min(1, Math.max(0.01, (a.h - val) / (a.h - R.s2s.h)));
+          $('eta').value = (Math.round(e * 200) / 2);
+          syncR('eta'); calc(true);
+        } else {
+          const p1 = R.s1.P / 10, hs = p => solvePX(p, 's', a.s).h;
+          let lo = Math.log(0.001), hi = Math.log(p1 * 0.999);
+          try {
+            if (val <= hs(Math.exp(lo))) { hi = lo; }
+            else if (val >= hs(Math.exp(hi))) { lo = hi; }
+            else for (let i = 0; i < 30; i++) {
+              const mid = (lo + hi) / 2;
+              if (hs(Math.exp(mid)) < val) lo = mid; else hi = mid;
+            }
+          } catch (e) { return; }
+          $('p2').value = +(Math.exp((lo + hi) / 2) * 10).toPrecision(3);
+          syncR('p2'); calc(true);
+        }
+      }
+
+      el.addEventListener('pointerdown', e => {
+        if (!G.X) return;
+        ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+        if (ptrs.size === 2) { drag = null; pd = null; moved = true; pinch = { d: pdist() }; return; }
+        moved = false;
+        const id = e.target.dataset && e.target.dataset.id;
+        if (!window.equipos?.active && (id === 's2s' || id === 's2r')) {
+          const o = id === 's2s' ? 's2r' : 's2s', A = ptc(R[id]), B = ptc(R[o]);
+          pd = { id, p: pos(e), amb: Math.hypot(G.X(A[0]) - G.X(B[0]), G.Y(A[1]) - G.Y(B[1])) < 22 };
+          dragging = true;
+          return;
+        }
+        drag = { p: pos(e), V: { ...V } };
+      });
+
+      window.addEventListener('pointermove', e => {
+        if (!G.X) return;
+        if (!drag && !pd && !ptrs.size && e.target !== el && !el.contains(e.target)) return;
+        if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+        if (ptrs.size === 2 && pinch) {
+          const d = pdist(), k = Math.min(1.5, Math.max(0.67, pinch.d / d)),
+            [a, b] = [...ptrs.values()], r = el.getBoundingClientRect(),
+            mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top,
+            [sx, sy] = inv(mx, my);
+          V = { x0: sx - (sx - V.x0) * k, x1: sx + (V.x1 - sx) * k, y0: sy - (sy - V.y0) * k, y1: sy + (V.y1 - sy) * k };
+          pinch.d = d; scheduleDraw(); return;
+        }
+        const [px, py] = pos(e);
+        if (pd) {
+          if (Math.abs(px - pd.p[0]) + Math.abs(py - pd.p[1]) > 3) moved = true;
+          if (!moved) return;
+          if (pd.amb) {
+            pd.id = (VIEW === 'tv' ? px < pd.p[0] : (VIEW === 'ts' ? px > pd.p[0] : py > pd.p[1])) ? 's2s' : 's2r';
+            pd.amb = false;
+          }
+          const [ix, iy] = inv(px, py);
+          pend = VIEW === 'tv' ? 10 ** ix : (VIEW === 'ts' && pd.id === 's2r' ? ix : iy);
+          if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (pd) applyDrag(pd.id, pend); });
+          return;
+        }
+        if (drag) {
+          if (Math.abs(px - drag.p[0]) + Math.abs(py - drag.p[1]) > 3) moved = true;
+          if (!moved) return;
+          const dx = (px - drag.p[0]) / G.pw * (drag.V.x1 - drag.V.x0),
+            dy = (py - drag.p[1]) / G.ph * (drag.V.y1 - drag.V.y0);
+          V = { x0: drag.V.x0 - dx, x1: drag.V.x1 - dx, y0: drag.V.y0 + dy, y1: drag.V.y1 + dy };
+          scheduleDraw(); return;
+        }
+        if (e.target !== el && !el.contains(e.target)) return;
+        if (e.pointerType !== 'touch') {
+          hoverPosition = [px, py];
+          if (!hoverFrame) hoverFrame = requestAnimationFrame(() => {
+            hoverFrame = 0;
+            if (!drag && !pd) hover(...hoverPosition);
+          });
+        }
+      });
+
+      const up = e => {
+        ptrs.delete(e.pointerId);
+        if (ptrs.size < 2) pinch = null;
+        if (raf && pd) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          if (e.type === 'pointerup') applyDrag(pd.id, pend);
+        }
+        pd = null; drag = null;
+        if (dragging) {
+          dragging = false;
+          if (VIEW === 'tv') setTimeout(draw, 0);
+        }
+      };
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+
+      function hover(px, py) {
+        const ok = inside(px, py);
+
+        let best = -1, bd = 130, bi = 0;
+        if (ok) {
+          G.curvePixels.forEach((pixels, k) => {
+            for (let i = 0; i < pixels.length; i += 2) {
+              const d = (pixels[i] - px) ** 2 + (pixels[i + 1] - py) ** 2;
+              if (d < bd) { bd = d; best = k; bi = i / 2; }
+            }
+          });
+        }
+        highlight(best);
+        xh(px, py, ok);
+        const tip = $('tip');
+        if (best >= 0 && !pd) {
+          const c = SER[best];
+          tip.style.display = 'block';
+          tip.style.left = Math.min(px + 16, G.W - 190) + 'px';
+          tip.style.top = Math.max(4, py - 8) + 'px';
+          tip.innerHTML = VIEW === 'tv'
+            ? `<b style="color:#9cc7ff">${c.name}</b><br>${sb('v', '')} = ${fmtV(10 ** c.s[bi])} m³/kg<br>${sb('T', '')} = ${c.h[bi].toFixed(1)} °C · ${(c.h[bi] + 273.15).toFixed(1)} K`
+            : (VIEW === 'ts'
+              ? `<b style="color:#9cc7ff">${c.name}</b><br>${sb('s', '')} = ${c.s[bi].toFixed(4)} kJ/kg·K<br>${sb('T', '')} = ${c.h[bi].toFixed(1)} °C · ${(c.h[bi] + 273.15).toFixed(1)} K`
+              : `<b style="color:#9cc7ff">${c.name}</b><br>${sb('s', '')} = ${c.s[bi].toFixed(4)} kJ/kg·K<br>${sb('h', '')} = ${c.h[bi].toFixed(1)} kJ/kg`);
+        } else tip.style.display = 'none';
+      }
+
+      function highlight(best) {
+        if (best === hv) return;
+        hv = best;
+        for (const node of G.curveNodes ?? []) {
+          const index = Number(node.dataset.curve);
+          const curve = SER[index];
+          node.setAttribute('stroke-width', index === best ? curve.w + 1.8 : curve.w);
+          node.setAttribute('opacity', best >= 0 && index !== best && curve.g !== 'sat' ? .35 : 1);
+        }
+      }
+
+      el.addEventListener('pointerleave', () => {
+        if (hoverFrame) { cancelAnimationFrame(hoverFrame); hoverFrame = 0; }
+        $('tip').style.display = 'none';
+        highlight(-1);
+      });
+      el.addEventListener('dblclick', () => { V = { ...V0 }; draw(); });
+      el.addEventListener('wheel', e => {
+        if (!G.X) return;
+        e.preventDefault();
+        const [px, py] = pos(e), [sx, sy] = inv(px, py), k = e.deltaY < 0 ? 0.82 : 1.22;
+        V = { x0: sx - (sx - V.x0) * k, x1: sx + (V.x1 - sx) * k, y0: sy - (sy - V.y0) * k, y1: sy + (V.y1 - sy) * k };
+        scheduleDraw();
+      }, { passive: false });
+
+      el.addEventListener('click', e => {
+        if (moved) { moved = false; return; }
+        const id = e.target.dataset && e.target.dataset.id;
+        if (id && probe) {
+          probe = null;
+          draw();
+        }
+        if (id && window.equipos?.active && window.equipos.inspect(id)) return;
+        if (id && R?.[id]) { showProbeReading(R[id], PT_NAME[id], SCOL[id]); return; }
+        const [px, py] = pos(e);
+        if (!inside(px, py)) return;
+        const [s, h] = inv(px, py), st = VIEW === 'tv' ? probeStateTV(10 ** s, h) : (VIEW === 'ts' ? probeStateTS(s, h) : probeState(s, h));
+        probe = { s, h };
+        draw();
+        showProbeReading(st);
+      });
+
+      for (const [id, visibility] of [['legend', () => hid], ['trajectory-legend', () => hiddenTrajectories]]) {
+        $(id).addEventListener('click', event => {
+          const button = event.target.closest('button[data-g]');
+          if (!button) return;
+          const state = visibility();
+          const key = button.dataset.g;
+          state[key] = !state[key];
+          button.setAttribute('aria-pressed', String(!state[key]));
+          draw();
+        });
+      }
+
+      window.addEventListener('resize', scheduleDraw);
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(scheduleDraw).observe(el);
+    })();
+
+    // Los estados se pueden calcular antes de tener las curvas del diagrama.
+    setTimeout(() => {
+      calc(true);
+      if (!workerUnavailable) ensureDiagram();
+    }, 60);
+  </script>
+  <script src="inicio.js"></script>
+  <script src="equipos-modelo.js"></script>
+  <script src="equipos.js"></script>
+  <script src="esquemas.js"></script>
+  <script src="espacio-simulacion.js"></script>
+  <script src="yaku-ai.js"></script>
+  <script src="aprendizaje.js"></script>
+</body>
+
+</html>

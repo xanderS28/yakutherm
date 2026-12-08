@@ -157,6 +157,7 @@ const assets = new Map([
   ...['inicio', 'simulador', 'informe', 'yaku-ai', 'aprendizaje'].map(name => [`/${name}.css`, [`${name}.css`, 'text/css']]),
   ...['inicio', 'espacio-simulacion', 'yaku-ai', 'aprendizaje', 'equipos-modelo', 'equipos', 'esquemas', 'if97', 'diagramas-worker'].map(name => [`/${name}.js`, [`${name}.js`, 'text/javascript']]),
   ['/yaku-ai.svg', ['yaku-ai.svg', 'image/svg+xml']],
+  ['/sonri.ico', ['sonri.ico', 'image/vnd.microsoft.icon']],
   ...['1.png', 'loggg.png'].map(name => [`/${name}`, [name, 'image/png']])
 ]);
 
